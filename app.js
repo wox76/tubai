@@ -410,6 +410,12 @@
     if (activeCategory !== 'Tutti') {
       if (activeCategory === 'Film' || activeCategory === 'Serie TV') {
         list = list.filter(f => (f.type || 'Film') === activeCategory || f.category === activeCategory);
+      } else if (activeCategory === 'Azione') {
+        list = list.filter(f => f.category === 'Azione' || /action|azione|thriller|cyberpunk/i.test((f.tags || []).join(' ') + ' ' + f.description));
+      } else if (activeCategory === 'Commedia') {
+        list = list.filter(f => f.category === 'Commedia' || f.category === 'Surreale' || /comedy|commedia/i.test((f.tags || []).join(' ') + ' ' + f.description));
+      } else if (activeCategory === 'Drama') {
+        list = list.filter(f => f.category === 'Drama' || /drama|dramma|romance|thriller/i.test((f.tags || []).join(' ') + ' ' + f.description));
       } else {
         list = list.filter(f => f.category === activeCategory);
       }
@@ -502,7 +508,32 @@
       {
         title: '🔥 Di tendenza questa settimana',
         subtitle: 'I film e le serie AI più visti su tutte le piattaforme',
-        items: [...films].sort((a, b) => b.views - a.views).slice(0, 8)
+        items: [...films].sort((a, b) => b.views - a.views).slice(0, 10)
+      },
+      {
+        title: '💥 Azione & Cyberpunk',
+        subtitle: 'Adrenalina, distopie urbane e futuri sintetici',
+        items: films.filter(f => f.category === 'Azione' || f.category === 'Cyberpunk' || /action|azione/i.test((f.tags || []).join(' ') + ' ' + f.description))
+      },
+      {
+        title: '🚀 Sci-Fi',
+        subtitle: 'Spazio, intelligenze artificiali e mondi futuri',
+        items: films.filter(f => f.category === 'Sci-Fi')
+      },
+      {
+        title: '😂 Commedia & Surreale',
+        subtitle: 'Satira, action-comedy e visioni oniriche',
+        items: films.filter(f => f.category === 'Commedia' || f.category === 'Surreale' || /comedy|commedia/i.test((f.tags || []).join(' ') + ' ' + f.description))
+      },
+      {
+        title: '🎭 Drama & Horror',
+        subtitle: 'Storie intense, thriller psicologici e suspense',
+        items: films.filter(f => f.category === 'Drama' || f.category === 'Horror' || /drama|dramma|thriller/i.test((f.tags || []).join(' ') + ' ' + f.description))
+      },
+      {
+        title: '🐉 Fantasy & Animazione',
+        subtitle: 'Mondi fantastici, anime AI e avventure epiche',
+        items: films.filter(f => f.category === 'Fantasy' || f.category === 'Animazione')
       },
       {
         title: '📺 Serie TV AI',
@@ -525,19 +556,9 @@
         items: films.filter(f => f.platform === 'Zero1Cine')
       },
       {
-        title: '🚀 Sci-Fi & Cyberpunk',
-        subtitle: 'Futuri distopici, spazio e realtà sintetiche',
-        items: films.filter(f => f.category === 'Sci-Fi' || f.category === 'Cyberpunk')
-      },
-      {
         title: '🎬 YouTube & Runway AIFF',
         subtitle: 'Cortometraggi virali e premiati',
         items: films.filter(f => f.platform === 'YouTube' || f.platform === 'Runway')
-      },
-      {
-        title: '👁️ Surreale, Horror & Sperimentale',
-        subtitle: 'Visioni oniriche generate da reti neurali',
-        items: films.filter(f => ['Surreale', 'Horror', 'Sperimentale', 'Animazione'].includes(f.category))
       }
     ];
 

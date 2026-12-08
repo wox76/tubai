@@ -13,12 +13,15 @@ const CATEGORIES = [
   'Tutti',
   'Film',
   'Serie TV',
-  'Sci-Fi',
+  'Azione',
+  'Commedia',
+  'Drama',
   'Cyberpunk',
+  'Sci-Fi',
   'Horror',
+  'Fantasy',
   'Animazione',
-  'Surreale',
-  'Fantasy'
+  'Surreale'
 ];
 
 const INITIAL_FILMS = [
