@@ -230,6 +230,7 @@
       'YouTube': 'plat-youtube',
       'Higgsfield': 'plat-higgsfield',
       'SinemAI': 'plat-sinemai',
+      'Zero1Cine': 'plat-zero1cine',
       'Runway': 'plat-runway',
       'Vimeo': 'plat-vimeo',
       'Sora': 'plat-sora',
@@ -481,6 +482,11 @@
         title: '🎞️ SinemAI Originals & Serie',
         subtitle: 'Direttamente da sinemai.tv',
         items: films.filter(f => f.platform === 'SinemAI')
+      },
+      {
+        title: '🎥 Zero1Cine Must Watch',
+        subtitle: 'Direttamente da zero1cine.com',
+        items: films.filter(f => f.platform === 'Zero1Cine')
       },
       {
         title: '🚀 Sci-Fi & Cyberpunk',

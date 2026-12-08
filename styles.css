@@ -397,6 +397,7 @@ button, input, select, textarea {
 .platform-pill.plat-youtube { background: rgba(229, 9, 20, 0.9); color: #fff; }
 .platform-pill.plat-higgsfield { background: var(--accent-lime); color: #060609; }
 .platform-pill.plat-sinemai { background: #e6c878; color: #060609; }
+.platform-pill.plat-zero1cine { background: #00e5a0; color: #060609; }
 .platform-pill.plat-runway { background: rgba(155, 92, 255, 0.9); color: #fff; }
 .platform-pill.plat-vimeo { background: rgba(0, 173, 239, 0.9); color: #fff; }
 .platform-pill.plat-sora { background: #fff; color: #060609; }

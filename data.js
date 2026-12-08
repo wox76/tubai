@@ -2,6 +2,7 @@ const PLATFORMS = [
   { id: 'all', name: 'Tutte le piattaforme', color: '#ffffff' },
   { id: 'Higgsfield', name: 'Higgsfield', color: '#c8ff00' },
   { id: 'SinemAI', name: 'SinemAI', color: '#e6c878' },
+  { id: 'Zero1Cine', name: 'Zero1Cine', color: '#00e5a0' },
   { id: 'YouTube', name: 'YouTube', color: '#e50914' },
   { id: 'Runway', name: 'Runway', color: '#9b5cff' },
   { id: 'Sora', name: 'Sora', color: '#e2e8f0' },
