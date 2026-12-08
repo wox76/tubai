@@ -229,6 +229,7 @@
     const map = {
       'YouTube': 'plat-youtube',
       'Higgsfield': 'plat-higgsfield',
+      'SinemAI': 'plat-sinemai',
       'Runway': 'plat-runway',
       'Vimeo': 'plat-vimeo',
       'Sora': 'plat-sora',
@@ -475,6 +476,11 @@
         title: '✨ Higgsfield Originals & Selezioni',
         subtitle: 'Direttamente da higgsfield.ai',
         items: films.filter(f => f.platform === 'Higgsfield')
+      },
+      {
+        title: '🎞️ SinemAI Originals & Serie',
+        subtitle: 'Direttamente da sinemai.tv',
+        items: films.filter(f => f.platform === 'SinemAI')
       },
       {
         title: '🚀 Sci-Fi & Cyberpunk',

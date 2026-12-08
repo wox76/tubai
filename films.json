@@ -539,5 +539,228 @@
       "Sci-Fi",
       "Short Film"
     ]
+  },
+  {
+    "id": "sinemai-ronin-delivery",
+    "title": "RONIN DELIVERY",
+    "creator": "SinemAI Originals",
+    "platform": "SinemAI",
+    "category": "Animazione",
+    "type": "Serie TV",
+    "aiModel": "SinemAI Studio",
+    "duration": "Serie AI",
+    "year": 2026,
+    "views": 184000,
+    "rating": 9.3,
+    "featured": false,
+    "url": "https://sinemai.tv/en/series/ronin-delivery-xarv",
+    "thumbnail": "https://fwshihgckhmhhvpwexfg.supabase.co/storage/v1/object/public/posters/series/4c5146b5-5409-41f0-ae7c-0b2d23269733/poster-1796466088087.jpg",
+    "description": "Serie anime/manga originale su SinemAI (Episodio 1 gratuito): azione, stile giapponese e consegne ad alto rischio.",
+    "tags": [
+      "SinemAI",
+      "Serie TV",
+      "Anime / Manga"
+    ]
+  },
+  {
+    "id": "sinemai-margarita",
+    "title": "MARGARITA",
+    "creator": "SinemAI Originals",
+    "platform": "SinemAI",
+    "category": "Cyberpunk",
+    "type": "Serie TV",
+    "aiModel": "SinemAI Studio",
+    "duration": "Serie AI",
+    "year": 2026,
+    "views": 162000,
+    "rating": 9.1,
+    "featured": false,
+    "url": "https://sinemai.tv/en/series/margarita-xqav",
+    "thumbnail": "https://fwshihgckhmhhvpwexfg.supabase.co/storage/v1/object/public/posters/series/1011e08e-fa9d-4e47-bb29-925f0da3b815/poster-1796466907313.jpg",
+    "description": "Serie action originale su SinemAI con primo episodio gratuito, ritmo serrato e fotografia cinematografica AI.",
+    "tags": [
+      "SinemAI",
+      "Serie TV",
+      "Action"
+    ]
+  },
+  {
+    "id": "sinemai-stars-over-the-deck",
+    "title": "STARS OVER THE DECK",
+    "creator": "SinemAI Originals",
+    "platform": "SinemAI",
+    "category": "Surreale",
+    "type": "Serie TV",
+    "aiModel": "SinemAI Studio",
+    "duration": "Serie AI",
+    "year": 2026,
+    "views": 148500,
+    "rating": 9.0,
+    "featured": false,
+    "url": "https://sinemai.tv/en/series/stars-over-the-deck-bpdm",
+    "thumbnail": "https://fwshihgckhmhhvpwexfg.supabase.co/storage/v1/object/public/posters/series/7407aae9-a868-4592-ac82-9ea6147d88ce/poster-1796466938899.jpg",
+    "description": "Serie romance originale su SinemAI (Episodio 1 gratuito) ambientata sotto un cielo stellato sul ponte di una nave.",
+    "tags": [
+      "SinemAI",
+      "Serie TV",
+      "Romance"
+    ]
+  },
+  {
+    "id": "sinemai-mister-x-ep1",
+    "title": "Mister X — Episode 1: The Vault With No Door",
+    "creator": "SinemAI",
+    "platform": "SinemAI",
+    "category": "Horror",
+    "type": "Serie TV",
+    "aiModel": "SinemAI Studio",
+    "duration": "Episodio 1",
+    "year": 2026,
+    "views": 129000,
+    "rating": 8.9,
+    "featured": false,
+    "url": "https://sinemai.tv/en/film/mister-x-episode-1-the-vault-with-no-door-d57c",
+    "thumbnail": "https://fwshihgckhmhhvpwexfg.supabase.co/storage/v1/object/public/posters/35e02850-77bd-409b-b16f-917cc499e16b/poster-1795302871982.jpg",
+    "description": "Primo episodio della serie thriller Mister X su SinemAI: un caveau senza porta custodisce un segreto impossibile.",
+    "tags": [
+      "SinemAI",
+      "Serie TV",
+      "Thriller"
+    ]
+  },
+  {
+    "id": "sinemai-zen-detectives",
+    "title": "ZEN DETECTIVES CRUSH BIO TERROR THREATS",
+    "creator": "SinemAI Top",
+    "platform": "SinemAI",
+    "category": "Sci-Fi",
+    "type": "Film",
+    "aiModel": "SinemAI Studio",
+    "duration": "Film AI",
+    "year": 2026,
+    "views": 215000,
+    "rating": 9.2,
+    "featured": false,
+    "url": "https://sinemai.tv/en/film/zen-detrectives-crush-bio-terror-threats-01yv",
+    "thumbnail": "https://fwshihgckhmhhvpwexfg.supabase.co/storage/v1/object/public/posters/75c90504-b52a-4255-8639-dbbcc023f5b6/poster-1794245075099.jpg",
+    "description": "Tra i film Top di SinemAI: un thriller fantascientifico ad alta tensione contro una minaccia bio-terroristica globale.",
+    "tags": [
+      "SinemAI",
+      "Top",
+      "Thriller",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "sinemai-stone-saved-dragon",
+    "title": "The Stone That Saved the Dragon",
+    "creator": "SinemAI Top",
+    "platform": "SinemAI",
+    "category": "Fantasy",
+    "type": "Film",
+    "aiModel": "SinemAI Studio",
+    "duration": "Film AI",
+    "year": 2026,
+    "views": 196000,
+    "rating": 9.1,
+    "featured": false,
+    "url": "https://sinemai.tv/en/film/the-stone-that-saved-the-dragon-ndt5",
+    "thumbnail": "https://fwshihgckhmhhvpwexfg.supabase.co/storage/v1/object/public/posters/0f99e872-8c33-47d5-8be1-28024513bc65/poster-1796448222355.jpg",
+    "description": "Film Top di avventura e fantasy su SinemAI: una pietra leggendaria è l’ultima speranza per salvare il drago.",
+    "tags": [
+      "SinemAI",
+      "Top",
+      "Fantasy",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "sinemai-sumpah-ep3",
+    "title": "Sumpah Di Atas Awan — Episode 3",
+    "creator": "SinemAI Top",
+    "platform": "SinemAI",
+    "category": "Fantasy",
+    "type": "Serie TV",
+    "aiModel": "SinemAI Studio",
+    "duration": "Episodio 3",
+    "year": 2026,
+    "views": 204000,
+    "rating": 9.3,
+    "featured": false,
+    "url": "https://sinemai.tv/en/film/sumpah-di-atas-awan-episode-3-pdi4",
+    "thumbnail": "https://fwshihgckhmhhvpwexfg.supabase.co/storage/v1/object/public/posters/f921ae3d-53e8-46e0-8ec0-366e1e348f3a/poster-1796404122728.jpg",
+    "description": "Terzo episodio della serie fantasy Top di SinemAI, tra cieli leggendari, giuramenti e battaglie epiche.",
+    "tags": [
+      "SinemAI",
+      "Top",
+      "Serie TV",
+      "Fantasy"
+    ]
+  },
+  {
+    "id": "sinemai-none-of-us-remained",
+    "title": "NONE OF US REMAINED",
+    "creator": "SinemAI Exclusive",
+    "platform": "SinemAI",
+    "category": "Horror",
+    "type": "Film",
+    "aiModel": "SinemAI Studio",
+    "duration": "Exclusive",
+    "year": 2026,
+    "views": 141000,
+    "rating": 9.0,
+    "featured": false,
+    "url": "https://sinemai.tv/en/film/none-of-us-remained-0yqm",
+    "thumbnail": "https://fwshihgckhmhhvpwexfg.supabase.co/storage/v1/object/public/posters/e39beed0-9602-4f6d-8dd7-8ed76bae9e87/poster-1795548330734.jpg",
+    "description": "Esclusiva SinemAI: un dramma intenso e oscuro su sopravvivenza, memoria e solitudine.",
+    "tags": [
+      "SinemAI",
+      "Exclusive",
+      "Drama"
+    ]
+  },
+  {
+    "id": "sinemai-right-hand",
+    "title": "RIGHT HAND",
+    "creator": "SinemAI Exclusive",
+    "platform": "SinemAI",
+    "category": "Cyberpunk",
+    "type": "Film",
+    "aiModel": "SinemAI Studio",
+    "duration": "Exclusive",
+    "year": 2026,
+    "views": 135000,
+    "rating": 8.9,
+    "featured": false,
+    "url": "https://sinemai.tv/en/film/right-hand-7ray",
+    "thumbnail": "https://fwshihgckhmhhvpwexfg.supabase.co/storage/v1/object/public/posters/f99643dc-1ba4-42d8-991d-fd68cf0a6a7d/poster-1794891239185.jpg",
+    "description": "Esclusiva SinemAI: un racconto drammatico ad alta intensità realizzato con tecnologie cinematografiche AI.",
+    "tags": [
+      "SinemAI",
+      "Exclusive",
+      "Drama"
+    ]
+  },
+  {
+    "id": "sinemai-ashes-last-promise",
+    "title": "Ashes: The Last Promise",
+    "creator": "SinemAI",
+    "platform": "SinemAI",
+    "category": "Sci-Fi",
+    "type": "Film",
+    "aiModel": "SinemAI Studio",
+    "duration": "Film AI",
+    "year": 2026,
+    "views": 118000,
+    "rating": 8.8,
+    "featured": false,
+    "url": "https://sinemai.tv/en/film/ashes-the-last-promise-ud3j",
+    "thumbnail": "https://fwshihgckhmhhvpwexfg.supabase.co/storage/v1/object/public/posters/576e0a10-e8d2-46c8-ac7d-ea4b173766e2/poster-1796298493083.jpg",
+    "description": "Un film AI disponibile su SinemAI: tra le ceneri di un mondo in rovina, l’ultima promessa da mantenere.",
+    "tags": [
+      "SinemAI",
+      "Sci-Fi",
+      "Film"
+    ]
   }
 ]
