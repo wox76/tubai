@@ -982,5 +982,225 @@
       "Must Watch",
       "Cyberpunk"
     ]
+  },
+  {
+    "id": "hw-aiff-a-face-only-a-mother-could-love",
+    "title": "A Face Only A Mother Could Love — Grand Prix",
+    "creator": "Runway AI Film Festival · Hollywood.ai",
+    "platform": "Runway",
+    "category": "Sci-Fi",
+    "type": "Film",
+    "aiModel": "Runway Gen-3 / Gen-4",
+    "duration": "AIFF Selection",
+    "year": 2026,
+    "views": 362000,
+    "rating": 9.0,
+    "featured": false,
+    "url": "https://hollywood.ai/watch/a-face-only-a-mother-could-love",
+    "thumbnail": "https://d3phaj0sisr2ct.cloudfront.net/site/assets/a-face-only-a-mother-could-love_web-v2.webp",
+    "description": "Selezione ufficiale Runway AI Film Festival su Hollywood.ai: \"A Face Only A Mother Could Love — Grand Prix\". Guarda il film completo direttamente su hollywood.ai.",
+    "tags": [
+      "Runway AIFF",
+      "Hollywood.ai",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "hw-aiff-the-well",
+    "title": "THE WELL — Gold",
+    "creator": "Runway AI Film Festival · Hollywood.ai",
+    "platform": "Runway",
+    "category": "Surreale",
+    "type": "Film",
+    "aiModel": "Runway Gen-3 / Gen-4",
+    "duration": "AIFF Selection",
+    "year": 2026,
+    "views": 343500,
+    "rating": 9.2,
+    "featured": false,
+    "url": "https://hollywood.ai/watch/the-well",
+    "thumbnail": "https://d3phaj0sisr2ct.cloudfront.net/site/assets/the-well_web-v2.webp",
+    "description": "Selezione ufficiale Runway AI Film Festival su Hollywood.ai: \"THE WELL — Gold\". Guarda il film completo direttamente su hollywood.ai.",
+    "tags": [
+      "Runway AIFF",
+      "Hollywood.ai",
+      "Surreale"
+    ]
+  },
+  {
+    "id": "hw-aiff-where-knights-fall",
+    "title": "Where Knights Fall — Silver",
+    "creator": "Runway AI Film Festival · Hollywood.ai",
+    "platform": "Runway",
+    "category": "Fantasy",
+    "type": "Film",
+    "aiModel": "Runway Gen-3 / Gen-4",
+    "duration": "AIFF Selection",
+    "year": 2026,
+    "views": 325000,
+    "rating": 9.3,
+    "featured": false,
+    "url": "https://hollywood.ai/watch/where-knights-fall",
+    "thumbnail": "https://d3phaj0sisr2ct.cloudfront.net/site/assets/where-knights-fall.webp",
+    "description": "Selezione ufficiale Runway AI Film Festival su Hollywood.ai: \"Where Knights Fall — Silver\". Guarda il film completo direttamente su hollywood.ai.",
+    "tags": [
+      "Runway AIFF",
+      "Hollywood.ai",
+      "Fantasy"
+    ]
+  },
+  {
+    "id": "hw-aiff-costa-verde",
+    "title": "Costa Verde — Honoree",
+    "creator": "Runway AI Film Festival · Hollywood.ai",
+    "platform": "Runway",
+    "category": "Horror",
+    "type": "Film",
+    "aiModel": "Runway Gen-3 / Gen-4",
+    "duration": "AIFF Selection",
+    "year": 2026,
+    "views": 306500,
+    "rating": 9.4,
+    "featured": false,
+    "url": "https://hollywood.ai/watch/costa-verde",
+    "thumbnail": "https://d3phaj0sisr2ct.cloudfront.net/site/assets/costa-verde.webp",
+    "description": "Selezione ufficiale Runway AI Film Festival su Hollywood.ai: \"Costa Verde — Honoree\". Guarda il film completo direttamente su hollywood.ai.",
+    "tags": [
+      "Runway AIFF",
+      "Hollywood.ai",
+      "Horror"
+    ]
+  },
+  {
+    "id": "hw-aiff-tairell-isn-t-real-psychological-thrille",
+    "title": "TAIRELL ISN&#x27;T REAL — Honoree",
+    "creator": "Runway AI Film Festival · Hollywood.ai",
+    "platform": "Runway",
+    "category": "Cyberpunk",
+    "type": "Film",
+    "aiModel": "Runway Gen-3 / Gen-4",
+    "duration": "AIFF Selection",
+    "year": 2026,
+    "views": 288000,
+    "rating": 9.0,
+    "featured": false,
+    "url": "https://hollywood.ai/watch/tairell-isn-t-real-psychological-thriller-official-selection-runway-ai-film-festival",
+    "thumbnail": "https://d3phaj0sisr2ct.cloudfront.net/site/assets/tairell-isnt-real_web-v2.webp",
+    "description": "Selezione ufficiale Runway AI Film Festival su Hollywood.ai: \"TAIRELL ISN&#x27;T REAL — Honoree\". Guarda il film completo direttamente su hollywood.ai.",
+    "tags": [
+      "Runway AIFF",
+      "Hollywood.ai",
+      "Cyberpunk"
+    ]
+  },
+  {
+    "id": "hw-aiff-little-mes",
+    "title": "Little Mes — Merit",
+    "creator": "Runway AI Film Festival · Hollywood.ai",
+    "platform": "Runway",
+    "category": "Animazione",
+    "type": "Film",
+    "aiModel": "Runway Gen-3 / Gen-4",
+    "duration": "AIFF Selection",
+    "year": 2026,
+    "views": 269500,
+    "rating": 9.2,
+    "featured": false,
+    "url": "https://hollywood.ai/watch/little-mes",
+    "thumbnail": "https://d3phaj0sisr2ct.cloudfront.net/site/assets/little-mes_web-v2.webp",
+    "description": "Selezione ufficiale Runway AI Film Festival su Hollywood.ai: \"Little Mes — Merit\". Guarda il film completo direttamente su hollywood.ai.",
+    "tags": [
+      "Runway AIFF",
+      "Hollywood.ai",
+      "Animazione"
+    ]
+  },
+  {
+    "id": "hw-aiff-between-before-and-after",
+    "title": "Between Before and After — Merit",
+    "creator": "Runway AI Film Festival · Hollywood.ai",
+    "platform": "Runway",
+    "category": "Sci-Fi",
+    "type": "Film",
+    "aiModel": "Runway Gen-3 / Gen-4",
+    "duration": "AIFF Selection",
+    "year": 2026,
+    "views": 251000,
+    "rating": 9.3,
+    "featured": false,
+    "url": "https://hollywood.ai/watch/between-before-and-after",
+    "thumbnail": "https://runway-static-assets.s3.us-east-1.amazonaws.com/aiff/images/between-before-and-after-poster-laurel.png",
+    "description": "Selezione ufficiale Runway AI Film Festival su Hollywood.ai: \"Between Before and After — Merit\". Guarda il film completo direttamente su hollywood.ai.",
+    "tags": [
+      "Runway AIFF",
+      "Hollywood.ai",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "hw-aiff-postman",
+    "title": "POSTMAN — Merit",
+    "creator": "Runway AI Film Festival · Hollywood.ai",
+    "platform": "Runway",
+    "category": "Surreale",
+    "type": "Film",
+    "aiModel": "Runway Gen-3 / Gen-4",
+    "duration": "AIFF Selection",
+    "year": 2026,
+    "views": 232500,
+    "rating": 9.4,
+    "featured": false,
+    "url": "https://hollywood.ai/watch/postman",
+    "thumbnail": "https://d3phaj0sisr2ct.cloudfront.net/site/assets/postman.webp",
+    "description": "Selezione ufficiale Runway AI Film Festival su Hollywood.ai: \"POSTMAN — Merit\". Guarda il film completo direttamente su hollywood.ai.",
+    "tags": [
+      "Runway AIFF",
+      "Hollywood.ai",
+      "Surreale"
+    ]
+  },
+  {
+    "id": "hw-aiff-divine-retribution",
+    "title": "살(煞) - Divine Retribution — Merit",
+    "creator": "Runway AI Film Festival · Hollywood.ai",
+    "platform": "Runway",
+    "category": "Fantasy",
+    "type": "Film",
+    "aiModel": "Runway Gen-3 / Gen-4",
+    "duration": "AIFF Selection",
+    "year": 2026,
+    "views": 214000,
+    "rating": 9.0,
+    "featured": false,
+    "url": "https://hollywood.ai/watch/divine-retribution",
+    "thumbnail": "https://runway-static-assets.s3.us-east-1.amazonaws.com/aiff/images/divine-retribution-poster-laurel.png",
+    "description": "Selezione ufficiale Runway AI Film Festival su Hollywood.ai: \"살(煞) - Divine Retribution — Merit\". Guarda il film completo direttamente su hollywood.ai.",
+    "tags": [
+      "Runway AIFF",
+      "Hollywood.ai",
+      "Fantasy"
+    ]
+  },
+  {
+    "id": "hw-aiff-simiyu-lies-and-happiness",
+    "title": "Simiyu, Lies and Happiness — Merit",
+    "creator": "Runway AI Film Festival · Hollywood.ai",
+    "platform": "Runway",
+    "category": "Horror",
+    "type": "Film",
+    "aiModel": "Runway Gen-3 / Gen-4",
+    "duration": "AIFF Selection",
+    "year": 2026,
+    "views": 195500,
+    "rating": 9.2,
+    "featured": false,
+    "url": "https://hollywood.ai/watch/simiyu-lies-and-happiness",
+    "thumbnail": "https://d3phaj0sisr2ct.cloudfront.net/site/assets/simiyu.webp",
+    "description": "Selezione ufficiale Runway AI Film Festival su Hollywood.ai: \"Simiyu, Lies and Happiness — Merit\". Guarda il film completo direttamente su hollywood.ai.",
+    "tags": [
+      "Runway AIFF",
+      "Hollywood.ai",
+      "Horror"
+    ]
   }
 ]
