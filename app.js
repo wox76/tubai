@@ -1,6 +1,7 @@
 (() => {
   const STORAGE_SAVED_IDS = 'aitube_saved_ids_v1';
   const STORAGE_GH_TOKEN = 'aitube_gh_token_v1';
+  const STORAGE_USER = 'aitube_user_v1';
   const GITHUB_OWNER = 'wox76';
   const GITHUB_REPO = 'tubai';
   const GITHUB_FILE_PATH = 'films.json';
@@ -8,9 +9,10 @@
 
   // State
   let films = [...INITIAL_FILMS];
-  let savedIds = loadSavedIds();
   let ghToken = localStorage.getItem(STORAGE_GH_TOKEN) || '';
-  let ghUser = null;
+  let currentUser = loadStoredUser();
+  let ghUser = currentUser && currentUser.provider === 'github' ? { login: currentUser.id, avatar_url: currentUser.avatar } : null;
+  let savedIds = loadSavedIds();
   let currentView = 'home'; // 'home' | 'explore' | 'saved'
   let activeCategory = 'Tutti';
   let activePlatform = 'all';
@@ -96,10 +98,37 @@
   const githubTokenInput = document.getElementById('githubTokenInput');
   const loginError = document.getElementById('loginError');
   const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+  const authTabs = document.querySelectorAll('.auth-tab');
+  const authPanels = document.querySelectorAll('.auth-panel');
+  const gmailLoginForm = document.getElementById('gmailLoginForm');
+  const gmailEmailInput = document.getElementById('gmailEmailInput');
+  const gmailNameInput = document.getElementById('gmailNameInput');
+  const gmailLoginError = document.getElementById('gmailLoginError');
+  const cancelGmailLogin = document.getElementById('cancelGmailLogin');
 
   const toastEl = document.getElementById('toast');
 
   // ==================== STORAGE & GITHUB API ====================
+  function loadStoredUser() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_USER) || 'null');
+    } catch {
+      return null;
+    }
+  }
+
+  function makeInitialAvatar(name) {
+    const letter = (name || 'U').trim().charAt(0).toUpperCase();
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="32" fill="#4285F4"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="28" font-weight="700">${letter}</text></svg>`;
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+
+  function getSavedStorageKey() {
+    if (currentUser) {
+      return `${STORAGE_SAVED_IDS}_${currentUser.provider}_${currentUser.id}`;
+    }
+    return STORAGE_SAVED_IDS;
+  }
   async function fetchRemoteCatalog() {
     try {
       const res = await fetch(`${GITHUB_FILE_PATH}?t=${Date.now()}`);
@@ -147,18 +176,20 @@
   }
 
   function updateAuthUI() {
-    if (ghUser) {
-      const isAdmin = ghUser.login.toLowerCase() === ALLOWED_ADMIN;
+    if (currentUser) {
+      const isAdmin = currentUser.provider === 'github' && currentUser.id.toLowerCase() === ALLOWED_ADMIN;
       openLoginModalBtn.hidden = true;
       userPill.hidden = false;
-      userAvatar.src = ghUser.avatar_url;
-      userHandle.textContent = `@${ghUser.login}`;
+      userAvatar.src = currentUser.avatar;
+      userHandle.textContent = currentUser.provider === 'github' ? `@${currentUser.id}` : currentUser.name;
       openAddModalBtn.hidden = !isAdmin;
     } else {
       openLoginModalBtn.hidden = false;
       userPill.hidden = true;
       openAddModalBtn.hidden = true;
     }
+    savedIds = loadSavedIds();
+    updateSavedCount();
   }
 
   async function publishFilmToGitHub(newFilm) {
@@ -207,14 +238,14 @@
 
   function loadSavedIds() {
     try {
-      return new Set(JSON.parse(localStorage.getItem(STORAGE_SAVED_IDS) || '[]'));
+      return new Set(JSON.parse(localStorage.getItem(getSavedStorageKey()) || '[]'));
     } catch {
       return new Set();
     }
   }
 
   function persistSavedIds() {
-    localStorage.setItem(STORAGE_SAVED_IDS, JSON.stringify([...savedIds]));
+    localStorage.setItem(getSavedStorageKey(), JSON.stringify([...savedIds]));
     updateSavedCount();
   }
 
@@ -255,12 +286,17 @@
       e.preventDefault();
       e.stopPropagation();
     }
+    if (!currentUser) {
+      showToast('Accedi con Gmail o GitHub per salvare i tuoi preferiti');
+      openLogin();
+      return;
+    }
     if (savedIds.has(filmId)) {
       savedIds.delete(filmId);
-      showToast('Rimosso dalla tua lista');
+      showToast('Rimosso dai tuoi preferiti');
     } else {
       savedIds.add(filmId);
-      showToast('Salvato nella tua lista');
+      showToast('Salvato nei tuoi preferiti');
     }
     persistSavedIds();
     renderAll();
@@ -669,11 +705,11 @@
 
   function openLogin() {
     loginError.hidden = true;
+    gmailLoginError.hidden = true;
     githubTokenInput.value = '';
     githubLoginModal.classList.add('open');
     githubLoginModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    setTimeout(() => githubTokenInput.focus(), 50);
   }
 
   function closeLogin() {
@@ -681,6 +717,50 @@
     githubLoginModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
+
+  authTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.authTab;
+      authTabs.forEach(t => {
+        const active = t.dataset.authTab === target;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      authPanels.forEach(p => {
+        p.hidden = p.dataset.authPanel !== target;
+      });
+    });
+  });
+
+  cancelGmailLogin.addEventListener('click', closeLogin);
+
+  gmailLoginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = gmailEmailInput.value.trim().toLowerCase();
+    const nameInput = gmailNameInput.value.trim();
+
+    if (!email.endsWith('@gmail.com') && !email.endsWith('@googlemail.com')) {
+      gmailLoginError.textContent = 'Inserisci un indirizzo Gmail valido (@gmail.com).';
+      gmailLoginError.hidden = false;
+      return;
+    }
+
+    const displayName = nameInput || email.split('@')[0];
+    currentUser = {
+      provider: 'gmail',
+      id: email,
+      name: displayName,
+      email,
+      avatar: makeInitialAvatar(displayName)
+    };
+    ghUser = null;
+    localStorage.setItem(STORAGE_USER, JSON.stringify(currentUser));
+    updateAuthUI();
+    renderAll();
+    closeLogin();
+    gmailLoginForm.reset();
+    showToast(`Benvenuto ${displayName}! Ora puoi salvare i tuoi preferiti.`);
+  });
 
   githubLoginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -695,30 +775,41 @@
       const user = await verifyGitHubToken(token);
       ghToken = token;
       ghUser = user;
+      currentUser = {
+        provider: 'github',
+        id: user.login,
+        name: user.name || user.login,
+        avatar: user.avatar_url
+      };
       localStorage.setItem(STORAGE_GH_TOKEN, token);
+      localStorage.setItem(STORAGE_USER, JSON.stringify(currentUser));
       updateAuthUI();
+      renderAll();
       closeLogin();
 
       if (user.login.toLowerCase() === ALLOWED_ADMIN) {
-        showToast(`Benvenuto @${user.login}! Ora puoi pubblicare su GitHub.`);
+        showToast(`Benvenuto @${user.login}! Ora puoi pubblicare su GitHub e salvare preferiti.`);
       } else {
-        showToast(`Connesso come @${user.login} (solo lettura: solo @wox76 può pubblicare).`);
+        showToast(`Connesso come @${user.login}! Ora puoi salvare i tuoi preferiti.`);
       }
     } catch (err) {
       loginError.textContent = err.message || 'Errore di autenticazione GitHub.';
       loginError.hidden = false;
     } finally {
       loginSubmitBtn.disabled = false;
-      loginSubmitBtn.textContent = 'Verifica e Accedi';
+      loginSubmitBtn.textContent = 'Accedi con GitHub';
     }
   });
 
   logoutBtn.addEventListener('click', () => {
     ghToken = '';
     ghUser = null;
+    currentUser = null;
     localStorage.removeItem(STORAGE_GH_TOKEN);
+    localStorage.removeItem(STORAGE_USER);
     updateAuthUI();
-    showToast('Disconnesso da GitHub');
+    renderAll();
+    showToast('Disconnesso');
   });
 
   addFilmForm.addEventListener('submit', async (e) => {
