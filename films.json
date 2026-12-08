@@ -1268,5 +1268,93 @@
       "Hollywood.ai",
       "Horror"
     ]
+  },
+  {
+    "id": "65420da1-b6f1-4b5b-8da9-c244e1d025c2",
+    "title": "If you stop loving me, I'll die — I don't like dying, but for our love I'm ready to go that far",
+    "creator": "Higgsfield Studio",
+    "platform": "Higgsfield",
+    "category": "Azione",
+    "type": "Serie TV",
+    "aiModel": "Higgsfield Cinema Studio",
+    "duration": "Original",
+    "year": 2026,
+    "views": 145000,
+    "rating": 9.1,
+    "featured": false,
+    "url": "https://higgsfield.ai/community/originals",
+    "thumbnail": "https://du4zrvwy3vtek.cloudfront.net/series/65420da1-b6f1-4b5b-8da9-c244e1d025c2/landscape/b9d0a1be-34ac-4f9a-ab4e-e032c0439df0_optimized.webp",
+    "description": "Produzione ufficiale Higgsfield Originals: \"If you stop loving me, I'll die — I don't like dying, but for our love I'm ready to go that far\". Guarda direttamente su higgsfield.ai/community/originals.",
+    "tags": [
+      "Higgsfield Originals",
+      "Serie TV",
+      "Azione"
+    ]
+  },
+  {
+    "id": "c1306671-1d1b-4b35-9773-105f2993341c",
+    "title": "Kok Boru",
+    "creator": "Higgsfield Studio",
+    "platform": "Higgsfield",
+    "category": "Drama",
+    "type": "Serie TV",
+    "aiModel": "Higgsfield Cinema Studio",
+    "duration": "Original",
+    "year": 2026,
+    "views": 164000,
+    "rating": 9.1,
+    "featured": false,
+    "url": "https://higgsfield.ai/community/originals",
+    "thumbnail": "https://du4zrvwy3vtek.cloudfront.net/series/c1306671-1d1b-4b35-9773-105f2993341c/landscape/3343dc30-34de-4f04-a11c-2480010c551c_optimized.webp",
+    "description": "Produzione ufficiale Higgsfield Originals: \"Kok Boru\". Guarda direttamente su higgsfield.ai/community/originals.",
+    "tags": [
+      "Higgsfield Originals",
+      "Serie TV",
+      "Drama"
+    ]
+  },
+  {
+    "id": "3bf2a090-55cc-4a1a-a2ab-949619025bed",
+    "title": "Red Flag",
+    "creator": "Higgsfield Studio",
+    "platform": "Higgsfield",
+    "category": "Sci-Fi",
+    "type": "Serie TV",
+    "aiModel": "Higgsfield Cinema Studio",
+    "duration": "Original",
+    "year": 2026,
+    "views": 183000,
+    "rating": 9.1,
+    "featured": false,
+    "url": "https://higgsfield.ai/community/originals",
+    "thumbnail": "https://du4zrvwy3vtek.cloudfront.net/series/3bf2a090-55cc-4a1a-a2ab-949619025bed/landscape/0375f808-72ad-426b-b69f-7c70157f39bf_optimized.webp",
+    "description": "Produzione ufficiale Higgsfield Originals: \"Red Flag\". Guarda direttamente su higgsfield.ai/community/originals.",
+    "tags": [
+      "Higgsfield Originals",
+      "Serie TV",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "48a22f6f-f4d5-4690-bf34-06746f1df9bf",
+    "title": "DEM - Arena Zero Music Video",
+    "creator": "Higgsfield Studio",
+    "platform": "Higgsfield",
+    "category": "Cyberpunk",
+    "type": "Serie TV",
+    "aiModel": "Higgsfield Cinema Studio",
+    "duration": "Original",
+    "year": 2026,
+    "views": 202000,
+    "rating": 9.1,
+    "featured": false,
+    "url": "https://higgsfield.ai/community/originals",
+    "thumbnail": "https://du4zrvwy3vtek.cloudfront.net/series/48a22f6f-f4d5-4690-bf34-06746f1df9bf/landscape/83eccb57-a167-49ea-8175-f185e8521295_optimized.webp",
+    "description": "Produzione ufficiale Higgsfield Originals: \"DEM - Arena Zero Music Video\". Guarda direttamente su higgsfield.ai/community/originals.",
+    "tags": [
+      "Higgsfield Originals",
+      "Serie TV",
+      "Cyberpunk"
+    ]
   }
 ]
