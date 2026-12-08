@@ -263,7 +263,11 @@
     }
 
     if (activeCategory !== 'Tutti') {
-      list = list.filter(f => f.category === activeCategory);
+      if (activeCategory === 'Film' || activeCategory === 'Serie TV') {
+        list = list.filter(f => (f.type || 'Film') === activeCategory || f.category === activeCategory);
+      } else {
+        list = list.filter(f => f.category === activeCategory);
+      }
     }
 
     if (activePlatform !== 'all') {
@@ -318,7 +322,7 @@
       </div>
       <div class="card-body">
         <div class="card-meta-line">
-          <span class="card-category">${film.category}</span>
+          <span class="card-category">${film.type === 'Serie TV' ? 'Serie TV · ' : 'Film · '}${film.category}</span>
           <span>★ ${film.rating} · ${film.year}</span>
         </div>
         <h3 class="card-title">${film.title}</h3>
@@ -352,8 +356,13 @@
     const sections = [
       {
         title: '🔥 Di tendenza questa settimana',
-        subtitle: 'I film AI più visti su tutte le piattaforme',
+        subtitle: 'I film e le serie AI più visti su tutte le piattaforme',
         items: [...films].sort((a, b) => b.views - a.views).slice(0, 8)
+      },
+      {
+        title: '📺 Serie TV AI',
+        subtitle: 'Serie antologiche e miniserie generate con l’IA',
+        items: films.filter(f => f.type === 'Serie TV')
       },
       {
         title: '✨ Higgsfield Originals & Selezioni',
