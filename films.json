@@ -762,5 +762,225 @@
       "Sci-Fi",
       "Film"
     ]
+  },
+  {
+    "id": "z1c-sinuca-de-bico-cornered",
+    "title": "Sinuca de Bico (Cornered)",
+    "creator": "Zero1Cine Selection",
+    "platform": "Zero1Cine",
+    "category": "Sci-Fi",
+    "type": "Film",
+    "aiModel": "AI Cinema",
+    "duration": "Short Film",
+    "year": 2026,
+    "views": 227000,
+    "rating": 8.8,
+    "featured": false,
+    "url": "https://zero1cine.com/film/sinuca-de-bico-cornered",
+    "thumbnail": "https://zero1cine.com/content/images/2026/10/Sinuca-Cover-zero1cine.jpg",
+    "description": "Selezione ufficiale Zero1Cine: \"Sinuca de Bico (Cornered)\". Guarda il cortometraggio AI completo direttamente su zero1cine.com.",
+    "tags": [
+      "Zero1Cine",
+      "Must Watch",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "z1c-tairell-isnt-real",
+    "title": "TAIRELL ISN'T REAL",
+    "creator": "Zero1Cine Selection",
+    "platform": "Zero1Cine",
+    "category": "Surreale",
+    "type": "Film",
+    "aiModel": "AI Cinema",
+    "duration": "Short Film",
+    "year": 2026,
+    "views": 213500,
+    "rating": 9.0,
+    "featured": false,
+    "url": "https://zero1cine.com/film/tairell-isnt-real",
+    "thumbnail": "https://zero1cine.com/content/images/2026/08/tairell-isnt-real.webp",
+    "description": "Selezione ufficiale Zero1Cine: \"TAIRELL ISN'T REAL\". Guarda il cortometraggio AI completo direttamente su zero1cine.com.",
+    "tags": [
+      "Zero1Cine",
+      "Must Watch",
+      "Surreale"
+    ]
+  },
+  {
+    "id": "z1c-a-face-only-a-mother-could-love",
+    "title": "A Face Only A Mother Could Love",
+    "creator": "Zero1Cine Selection",
+    "platform": "Zero1Cine",
+    "category": "Horror",
+    "type": "Film",
+    "aiModel": "AI Cinema",
+    "duration": "Short Film",
+    "year": 2026,
+    "views": 200000,
+    "rating": 9.1,
+    "featured": false,
+    "url": "https://zero1cine.com/film/a-face-only-a-mother-could-love",
+    "thumbnail": "https://zero1cine.com/content/images/2026/08/a-face-only-a-mother-could-love.webp",
+    "description": "Selezione ufficiale Zero1Cine: \"A Face Only A Mother Could Love\". Guarda il cortometraggio AI completo direttamente su zero1cine.com.",
+    "tags": [
+      "Zero1Cine",
+      "Must Watch",
+      "Horror"
+    ]
+  },
+  {
+    "id": "z1c-red-blue-yellow-black-again",
+    "title": "Red Blue Yellow Black Again",
+    "creator": "Zero1Cine Selection",
+    "platform": "Zero1Cine",
+    "category": "Cyberpunk",
+    "type": "Film",
+    "aiModel": "AI Cinema",
+    "duration": "Short Film",
+    "year": 2026,
+    "views": 186500,
+    "rating": 9.2,
+    "featured": false,
+    "url": "https://zero1cine.com/film/red-blue-yellow-black-again",
+    "thumbnail": "https://zero1cine.com/content/images/2026/10/RBYBA--5-.png",
+    "description": "Selezione ufficiale Zero1Cine: \"Red Blue Yellow Black Again\". Guarda il cortometraggio AI completo direttamente su zero1cine.com.",
+    "tags": [
+      "Zero1Cine",
+      "Must Watch",
+      "Cyberpunk"
+    ]
+  },
+  {
+    "id": "z1c-ceremony",
+    "title": "Céremony",
+    "creator": "Zero1Cine Selection",
+    "platform": "Zero1Cine",
+    "category": "Fantasy",
+    "type": "Film",
+    "aiModel": "AI Cinema",
+    "duration": "Short Film",
+    "year": 2026,
+    "views": 173000,
+    "rating": 9.4,
+    "featured": false,
+    "url": "https://zero1cine.com/film/ceremony",
+    "thumbnail": "https://zero1cine.com/content/images/2026/08/ceremony.jpg",
+    "description": "Selezione ufficiale Zero1Cine: \"Céremony\". Guarda il cortometraggio AI completo direttamente su zero1cine.com.",
+    "tags": [
+      "Zero1Cine",
+      "Must Watch",
+      "Fantasy"
+    ]
+  },
+  {
+    "id": "z1c-i-am-american",
+    "title": "I am American",
+    "creator": "Zero1Cine Selection",
+    "platform": "Zero1Cine",
+    "category": "Animazione",
+    "type": "Film",
+    "aiModel": "AI Cinema",
+    "duration": "Short Film",
+    "year": 2026,
+    "views": 159500,
+    "rating": 8.8,
+    "featured": false,
+    "url": "https://zero1cine.com/film/i-am-american",
+    "thumbnail": "https://zero1cine.com/content/images/2026/08/the-beef.jpg",
+    "description": "Selezione ufficiale Zero1Cine: \"I am American\". Guarda il cortometraggio AI completo direttamente su zero1cine.com.",
+    "tags": [
+      "Zero1Cine",
+      "Must Watch",
+      "Animazione"
+    ]
+  },
+  {
+    "id": "z1c-little-mes",
+    "title": "Little Mes",
+    "creator": "Zero1Cine Selection",
+    "platform": "Zero1Cine",
+    "category": "Sci-Fi",
+    "type": "Film",
+    "aiModel": "AI Cinema",
+    "duration": "Short Film",
+    "year": 2026,
+    "views": 146000,
+    "rating": 9.0,
+    "featured": false,
+    "url": "https://zero1cine.com/film/little-mes",
+    "thumbnail": "https://zero1cine.com/content/images/2026/08/little-mes.webp",
+    "description": "Selezione ufficiale Zero1Cine: \"Little Mes\". Guarda il cortometraggio AI completo direttamente su zero1cine.com.",
+    "tags": [
+      "Zero1Cine",
+      "Must Watch",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "z1c-divine-retribution",
+    "title": "살(煞) - Divine Retribution",
+    "creator": "Zero1Cine Selection",
+    "platform": "Zero1Cine",
+    "category": "Surreale",
+    "type": "Film",
+    "aiModel": "AI Cinema",
+    "duration": "Short Film",
+    "year": 2026,
+    "views": 132500,
+    "rating": 9.1,
+    "featured": false,
+    "url": "https://zero1cine.com/film/divine-retribution",
+    "thumbnail": "https://zero1cine.com/content/images/2026/08/divine-retribution.png",
+    "description": "Selezione ufficiale Zero1Cine: \"살(煞) - Divine Retribution\". Guarda il cortometraggio AI completo direttamente su zero1cine.com.",
+    "tags": [
+      "Zero1Cine",
+      "Must Watch",
+      "Surreale"
+    ]
+  },
+  {
+    "id": "z1c-the-tool",
+    "title": "The Tool",
+    "creator": "Zero1Cine Selection",
+    "platform": "Zero1Cine",
+    "category": "Horror",
+    "type": "Film",
+    "aiModel": "AI Cinema",
+    "duration": "Short Film",
+    "year": 2026,
+    "views": 119000,
+    "rating": 9.2,
+    "featured": false,
+    "url": "https://zero1cine.com/film/the-tool",
+    "thumbnail": "https://zero1cine.com/content/images/2026/04/The-Tool---poster-wide.jpg",
+    "description": "Selezione ufficiale Zero1Cine: \"The Tool\". Guarda il cortometraggio AI completo direttamente su zero1cine.com.",
+    "tags": [
+      "Zero1Cine",
+      "Must Watch",
+      "Horror"
+    ]
+  },
+  {
+    "id": "z1c-mic-mac-at-cirque-du-freak-2026",
+    "title": "Mic-Mac at Cirque du Freak 2026",
+    "creator": "Zero1Cine Selection",
+    "platform": "Zero1Cine",
+    "category": "Cyberpunk",
+    "type": "Film",
+    "aiModel": "AI Cinema",
+    "duration": "Short Film",
+    "year": 2026,
+    "views": 105500,
+    "rating": 9.4,
+    "featured": false,
+    "url": "https://zero1cine.com/film/mic-mac-at-cirque-du-freak-2026",
+    "thumbnail": "https://zero1cine.com/content/images/2026/12/MicMac2026_Thumbnail_1920x1080.jpg",
+    "description": "Selezione ufficiale Zero1Cine: \"Mic-Mac at Cirque du Freak 2026\". Guarda il cortometraggio AI completo direttamente su zero1cine.com.",
+    "tags": [
+      "Zero1Cine",
+      "Must Watch",
+      "Cyberpunk"
+    ]
   }
 ]
