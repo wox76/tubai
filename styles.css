@@ -249,6 +249,95 @@ button, input, select, textarea {
   transform: translateY(-1px);
 }
 
+.btn-github-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #24292f;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-pill);
+  padding: 9px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-github-login:hover {
+  background: #fff;
+  color: #060609;
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px 4px 5px;
+  font-size: 0.82rem;
+}
+
+.user-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-handle {
+  font-weight: 600;
+  color: #fff;
+}
+
+.btn-logout {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.btn-logout:hover {
+  background: var(--accent-red);
+  color: #fff;
+}
+
+.login-modal {
+  max-width: 500px;
+}
+
+.login-steps {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.text-link {
+  color: var(--accent-lime);
+  text-decoration: underline;
+}
+
+.login-error {
+  color: #ff6b6b;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
 /* ==================== HERO ==================== */
 .hero {
   position: relative;

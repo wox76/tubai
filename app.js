@@ -1,10 +1,16 @@
 (() => {
-  const STORAGE_CUSTOM_FILMS = 'aitube_custom_films_v1';
   const STORAGE_SAVED_IDS = 'aitube_saved_ids_v1';
+  const STORAGE_GH_TOKEN = 'aitube_gh_token_v1';
+  const GITHUB_OWNER = 'wox76';
+  const GITHUB_REPO = 'tubai';
+  const GITHUB_FILE_PATH = 'films.json';
+  const ALLOWED_ADMIN = 'wox76';
 
   // State
-  let films = loadFilms();
+  let films = [...INITIAL_FILMS];
   let savedIds = loadSavedIds();
+  let ghToken = localStorage.getItem(STORAGE_GH_TOKEN) || '';
+  let ghUser = null;
   let currentView = 'home'; // 'home' | 'explore' | 'saved'
   let activeCategory = 'Tutti';
   let activePlatform = 'all';
@@ -75,27 +81,128 @@
   const closeAddModal = document.getElementById('closeAddModal');
   const cancelAddModal = document.getElementById('cancelAddModal');
   const addFilmForm = document.getElementById('addFilmForm');
+  const publishSubmitBtn = document.getElementById('publishSubmitBtn');
+
+  // GitHub Login Modal & Navbar Auth
+  const openLoginModalBtn = document.getElementById('openLoginModalBtn');
+  const userPill = document.getElementById('userPill');
+  const userAvatar = document.getElementById('userAvatar');
+  const userHandle = document.getElementById('userHandle');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const githubLoginModal = document.getElementById('githubLoginModal');
+  const closeLoginModal = document.getElementById('closeLoginModal');
+  const cancelLoginModal = document.getElementById('cancelLoginModal');
+  const githubLoginForm = document.getElementById('githubLoginForm');
+  const githubTokenInput = document.getElementById('githubTokenInput');
+  const loginError = document.getElementById('loginError');
+  const loginSubmitBtn = document.getElementById('loginSubmitBtn');
 
   const toastEl = document.getElementById('toast');
 
-  // ==================== STORAGE ====================
-  function loadFilms() {
+  // ==================== STORAGE & GITHUB API ====================
+  async function fetchRemoteCatalog() {
     try {
-      const custom = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_FILMS) || '[]');
-      return [...custom, ...INITIAL_FILMS];
+      const res = await fetch(`${GITHUB_FILE_PATH}?t=${Date.now()}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          films = data;
+          renderAll();
+        }
+      }
     } catch {
-      return [...INITIAL_FILMS];
+      // Fallback to INITIAL_FILMS when opened locally via file://
     }
   }
 
-  function saveCustomFilm(film) {
-    try {
-      const custom = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_FILMS) || '[]');
-      custom.unshift(film);
-      localStorage.setItem(STORAGE_CUSTOM_FILMS, JSON.stringify(custom));
-    } catch (e) {
-      console.error('Errore salvataggio film:', e);
+  function extractYouTubeId(url) {
+    const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => (bin += String.fromCharCode(b)));
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const bin = atob(b64.replace(/\n/g, ''));
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
+  async function verifyGitHubToken(token) {
+    const res = await fetch('https://api.github.com/user', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json'
+      }
+    });
+    if (!res.ok) {
+      throw new Error('Token GitHub non valido o scaduto.');
     }
+    return await res.json();
+  }
+
+  function updateAuthUI() {
+    if (ghUser) {
+      const isAdmin = ghUser.login.toLowerCase() === ALLOWED_ADMIN;
+      openLoginModalBtn.hidden = true;
+      userPill.hidden = false;
+      userAvatar.src = ghUser.avatar_url;
+      userHandle.textContent = `@${ghUser.login}`;
+      openAddModalBtn.hidden = !isAdmin;
+    } else {
+      openLoginModalBtn.hidden = false;
+      userPill.hidden = true;
+      openAddModalBtn.hidden = true;
+    }
+  }
+
+  async function publishFilmToGitHub(newFilm) {
+    if (!ghToken || !ghUser || ghUser.login.toLowerCase() !== ALLOWED_ADMIN) {
+      throw new Error('Accesso negato: solo @wox76 può pubblicare.');
+    }
+
+    const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE_PATH}`;
+    const headers = {
+      Authorization: `Bearer ${ghToken}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+
+    // 1. Get latest films.json + SHA from GitHub
+    const getRes = await fetch(apiUrl, { headers });
+    if (!getRes.ok) {
+      throw new Error('Impossibile leggere films.json dal repository.');
+    }
+    const fileData = await getRes.json();
+    const currentList = JSON.parse(base64ToUtf8(fileData.content));
+
+    // 2. Prepend new film/series/episode
+    currentList.unshift(newFilm);
+    const updatedJson = JSON.stringify(currentList, null, 2) + '\n';
+
+    // 3. Commit updated films.json back to GitHub
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({
+        message: `Add ${newFilm.type}: ${newFilm.title}`,
+        content: utf8ToBase64(updatedJson),
+        sha: fileData.sha,
+        branch: 'main'
+      })
+    });
+
+    if (!putRes.ok) {
+      const errData = await putRes.json().catch(() => ({}));
+      throw new Error(errData.message || 'Errore durante il salvataggio su GitHub (verifica i permessi Contents: Read and write del token).');
+    }
+
+    films = currentList;
   }
 
   function loadSavedIds() {
@@ -531,8 +638,12 @@
     activeModalFilm = null;
   }
 
-  // ==================== ADD FILM MODAL ====================
+  // ==================== ADD FILM & GITHUB LOGIN MODALS ====================
   function openAdd() {
+    if (!ghUser || ghUser.login.toLowerCase() !== ALLOWED_ADMIN) {
+      showToast('Solo @wox76 può pubblicare contenuti.');
+      return;
+    }
     addModal.classList.add('open');
     addModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -544,33 +655,106 @@
     document.body.style.overflow = '';
   }
 
-  addFilmForm.addEventListener('submit', (e) => {
+  function openLogin() {
+    loginError.hidden = true;
+    githubTokenInput.value = '';
+    githubLoginModal.classList.add('open');
+    githubLoginModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => githubTokenInput.focus(), 50);
+  }
+
+  function closeLogin() {
+    githubLoginModal.classList.remove('open');
+    githubLoginModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  githubLoginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const token = githubTokenInput.value.trim();
+    if (!token) return;
+
+    loginError.hidden = true;
+    loginSubmitBtn.disabled = true;
+    loginSubmitBtn.textContent = 'Verifica in corso...';
+
+    try {
+      const user = await verifyGitHubToken(token);
+      ghToken = token;
+      ghUser = user;
+      localStorage.setItem(STORAGE_GH_TOKEN, token);
+      updateAuthUI();
+      closeLogin();
+
+      if (user.login.toLowerCase() === ALLOWED_ADMIN) {
+        showToast(`Benvenuto @${user.login}! Ora puoi pubblicare su GitHub.`);
+      } else {
+        showToast(`Connesso come @${user.login} (solo lettura: solo @wox76 può pubblicare).`);
+      }
+    } catch (err) {
+      loginError.textContent = err.message || 'Errore di autenticazione GitHub.';
+      loginError.hidden = false;
+    } finally {
+      loginSubmitBtn.disabled = false;
+      loginSubmitBtn.textContent = 'Verifica e Accedi';
+    }
+  });
+
+  logoutBtn.addEventListener('click', () => {
+    ghToken = '';
+    ghUser = null;
+    localStorage.removeItem(STORAGE_GH_TOKEN);
+    updateAuthUI();
+    showToast('Disconnesso da GitHub');
+  });
+
+  addFilmForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const type = document.getElementById('filmTypeInput').value;
+    const episode = document.getElementById('filmEpisodeInput').value.trim();
+    const rawTitle = document.getElementById('filmTitleInput').value.trim();
+    const fullTitle = episode ? `${rawTitle} — ${episode}` : rawTitle;
+    const url = document.getElementById('filmUrlInput').value.trim();
+    const ytId = extractYouTubeId(url);
+    const customThumb = document.getElementById('filmThumbInput').value.trim();
+    const thumbnail = customThumb || (ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80');
+    const category = document.getElementById('filmCategoryInput').value;
+
     const newFilm = {
-      id: 'custom-' + Date.now(),
-      title: document.getElementById('filmTitleInput').value.trim(),
-      creator: document.getElementById('filmCreatorInput').value.trim() || 'Autore Indipendente',
-      url: document.getElementById('filmUrlInput').value.trim(),
+      id: ytId || ('gh-' + Date.now()),
+      title: fullTitle,
+      creator: document.getElementById('filmCreatorInput').value.trim() || 'wox76',
+      url,
       platform: document.getElementById('filmPlatformInput').value,
-      category: document.getElementById('filmCategoryInput').value,
+      category,
+      type,
       aiModel: document.getElementById('filmModelInput').value.trim() || 'AI Video Model',
-      duration: document.getElementById('filmDurationInput').value.trim() || '3m 00s',
+      duration: document.getElementById('filmDurationInput').value.trim() || (type === 'Serie TV' ? '1 Episodio' : '5:00'),
       year: new Date().getFullYear(),
-      views: Math.floor(Math.random() * 45000) + 1200,
+      views: 1,
       rating: 9.0,
       featured: false,
-      thumbnail: document.getElementById('filmThumbInput').value.trim() ||
-        'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
+      thumbnail,
       description: document.getElementById('filmDescInput').value.trim(),
-      tags: ['Community', document.getElementById('filmCategoryInput').value]
+      tags: [type, category, ...(episode ? [episode] : [])]
     };
 
-    films.unshift(newFilm);
-    saveCustomFilm(newFilm);
-    addFilmForm.reset();
-    closeAdd();
-    showToast(`"${newFilm.title}" aggiunto al portale!`);
-    renderAll();
+    publishSubmitBtn.disabled = true;
+    publishSubmitBtn.textContent = 'Pubblicazione su GitHub...';
+
+    try {
+      await publishFilmToGitHub(newFilm);
+      addFilmForm.reset();
+      closeAdd();
+      showToast(`"${newFilm.title}" pubblicato su GitHub!`);
+      renderAll();
+    } catch (err) {
+      showToast(err.message || 'Errore durante la pubblicazione su GitHub');
+    } finally {
+      publishSubmitBtn.disabled = false;
+      publishSubmitBtn.textContent = 'Pubblica su GitHub';
+    }
   });
 
   // ==================== EVENTS ====================
@@ -644,10 +828,18 @@
     if (e.target === addModal) closeAdd();
   });
 
+  openLoginModalBtn.addEventListener('click', openLogin);
+  closeLoginModal.addEventListener('click', closeLogin);
+  cancelLoginModal.addEventListener('click', closeLogin);
+  githubLoginModal.addEventListener('click', (e) => {
+    if (e.target === githubLoginModal) closeLogin();
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeDetail();
       closeAdd();
+      closeLogin();
     }
   });
 
@@ -655,4 +847,20 @@
   updateSavedCount();
   renderAll();
   restartHeroTimer();
+  fetchRemoteCatalog();
+
+  if (ghToken) {
+    verifyGitHubToken(ghToken)
+      .then(user => {
+        ghUser = user;
+        updateAuthUI();
+      })
+      .catch(() => {
+        ghToken = '';
+        localStorage.removeItem(STORAGE_GH_TOKEN);
+        updateAuthUI();
+      });
+  } else {
+    updateAuthUI();
+  }
 })();
