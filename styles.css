@@ -770,7 +770,197 @@ button, input, select, textarea {
 
 .row-controls {
   display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-show-all {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+
+.btn-show-all:hover {
+  background: var(--accent-lime);
+  color: #060609;
+  border-color: var(--accent-lime);
+}
+
+/* ==================== AMAZON PRIME VIDEO STYLE SHOW ALL ==================== */
+.show-all-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.show-all-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.btn-back-prime {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.btn-back-prime:hover {
+  background: #fff;
+  color: #060609;
+}
+
+.show-all-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.show-all-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.prime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 22px 14px;
+}
+
+@media (max-width: 640px) {
+  .prime-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 10px;
+  }
+}
+
+.prime-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.prime-card:hover {
+  transform: translateY(-4px);
+}
+
+.prime-poster-wrap {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #14141f;
+  border: 1px solid var(--border-subtle);
+}
+
+.prime-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.prime-card:hover .prime-poster {
+  transform: scale(1.05);
+}
+
+.prime-top-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #fff;
+  color: #060609;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-bottom-left-radius: 6px;
+}
+
+.prime-plat-badge {
+  position: absolute;
+  bottom: 7px;
+  right: 7px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.prime-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 6, 9, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.prime-card:hover .prime-play-overlay {
+  opacity: 1;
+}
+
+.prime-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.prime-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.prime-info-row {
+  display: flex;
+  align-items: center;
   gap: 6px;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.prime-age-pill {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.prime-sub-row {
+  font-size: 0.71rem;
+  color: var(--text-muted);
 }
 
 .row-arrow {

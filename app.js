@@ -21,6 +21,7 @@
   let heroIndex = 0;
   let heroTimer = null;
   let activeModalFilm = null;
+  let activeShowAllSection = null;
 
   // DOM Elements
   const navbar = document.getElementById('navbar');
@@ -51,6 +52,11 @@
 
   const rowsContainer = document.getElementById('rowsContainer');
   const gridContainer = document.getElementById('gridContainer');
+  const showAllContainer = document.getElementById('showAllContainer');
+  const showAllBackBtn = document.getElementById('showAllBackBtn');
+  const showAllTitle = document.getElementById('showAllTitle');
+  const showAllSubtitle = document.getElementById('showAllSubtitle');
+  const primeGrid = document.getElementById('primeGrid');
   const gridTitle = document.getElementById('gridTitle');
   const filmsGrid = document.getElementById('filmsGrid');
   const emptyState = document.getElementById('emptyState');
@@ -573,6 +579,7 @@
             <h2 class="row-title">${sec.title} <span class="row-subtitle">${sec.subtitle}</span></h2>
           </div>
           <div class="row-controls">
+            <button class="btn-show-all" type="button">Show all</button>
             <button class="row-arrow prev" aria-label="Scorri a sinistra">‹</button>
             <button class="row-arrow next" aria-label="Scorri a destra">›</button>
           </div>
@@ -583,6 +590,9 @@
       const track = sectionEl.querySelector('.row-track');
       sec.items.forEach(film => track.appendChild(createFilmCard(film)));
 
+      sectionEl.querySelector('.btn-show-all').addEventListener('click', () => {
+        openShowAll(sec);
+      });
       sectionEl.querySelector('.prev').addEventListener('click', () => {
         track.scrollBy({ left: -680, behavior: 'smooth' });
       });
@@ -594,11 +604,63 @@
     });
   }
 
+  function createPrimeCard(film) {
+    const card = document.createElement('article');
+    card.className = 'prime-card';
+    const topLabel = film.type === 'Serie TV' ? 'SERIE TV' : (film.year >= 2026 ? 'NUOVO FILM' : '');
+    card.innerHTML = `
+      <div class="prime-poster-wrap">
+        <img class="prime-poster" src="${film.thumbnail}" alt="${film.title}" loading="lazy" />
+        ${topLabel ? `<span class="prime-top-badge">${topLabel}</span>` : ''}
+        <span class="prime-plat-badge platform-pill ${getPlatformClass(film.platform)}">${film.platform}</span>
+        <div class="prime-play-overlay">
+          <a href="${film.url}" target="_blank" rel="noopener noreferrer" class="card-play-btn" title="Guarda su ${film.platform}" aria-label="Guarda ${film.title}">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+          </a>
+        </div>
+      </div>
+      <div class="prime-meta">
+        <h3 class="prime-title">${film.title}</h3>
+        <div class="prime-info-row">
+          <span class="prime-age-pill">★ ${film.rating}</span>
+          <span>${film.year}</span>
+        </div>
+        <div class="prime-sub-row">${film.duration} · 👁 ${formatViews(film.views)}</div>
+      </div>
+    `;
+
+    const playLink = card.querySelector('.card-play-btn');
+    playLink.addEventListener('click', (e) => e.stopPropagation());
+    card.addEventListener('click', () => openDetailModal(film));
+    return card;
+  }
+
+  function openShowAll(section) {
+    activeShowAllSection = section;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderContent();
+  }
+
   function renderContent() {
     const isFiltering = activeCategory !== 'Tutti' || activePlatform !== 'all' || searchQuery.trim() !== '';
     const filtered = getFilteredFilms();
 
-    resultsCounter.textContent = `${filtered.length} ${filtered.length === 1 ? 'film' : 'film'} disponibili`;
+    resultsCounter.textContent = `${filtered.length} film disponibili`;
+
+    if (activeShowAllSection && currentView === 'home' && !isFiltering) {
+      heroSection.hidden = true;
+      rowsContainer.hidden = true;
+      gridContainer.hidden = true;
+      showAllContainer.hidden = false;
+
+      showAllTitle.textContent = activeShowAllSection.title;
+      showAllSubtitle.textContent = `${activeShowAllSection.items.length} titoli · ${activeShowAllSection.subtitle}`;
+      primeGrid.innerHTML = '';
+      activeShowAllSection.items.forEach(film => primeGrid.appendChild(createPrimeCard(film)));
+      return;
+    }
+
+    showAllContainer.hidden = true;
 
     // Show hero only on Home without active filters
     heroSection.hidden = currentView !== 'home' || isFiltering;
@@ -886,8 +948,15 @@
     navbar.classList.toggle('scrolled', window.scrollY > 24);
   });
 
+  showAllBackBtn.addEventListener('click', () => {
+    activeShowAllSection = null;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderContent();
+  });
+
   navLinks.forEach(btn => {
     btn.addEventListener('click', () => {
+      activeShowAllSection = null;
       navLinks.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       currentView = btn.dataset.view;
@@ -898,6 +967,7 @@
 
   logoBtn.addEventListener('click', (e) => {
     e.preventDefault();
+    activeShowAllSection = null;
     resetAllFilters();
     currentView = 'home';
     navLinks.forEach(b => b.classList.toggle('active', b.dataset.view === 'home'));

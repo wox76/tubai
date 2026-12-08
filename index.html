@@ -141,6 +141,21 @@
         <button class="btn-primary-sm" id="emptyResetBtn">Mostra tutti i film</button>
       </div>
     </div>
+    <!-- Show All Vertical Poster View (Amazon Prime Video style) -->
+    <div id="showAllContainer" class="show-all-container" hidden>
+      <div class="show-all-header">
+        <button class="btn-back-prime" id="showAllBackBtn" aria-label="Torna alla Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="24" height="24">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+        <div>
+          <h2 id="showAllTitle" class="show-all-title"></h2>
+          <p id="showAllSubtitle" class="show-all-subtitle"></p>
+        </div>
+      </div>
+      <div class="prime-grid" id="primeGrid"></div>
+    </div>
   </main>
 
   <!-- Film Detail Modal -->
