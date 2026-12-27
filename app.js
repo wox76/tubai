@@ -495,6 +495,76 @@
     return list;
   }
 
+  function getGameSearchText(g) {
+    return `${g.name || ''} ${g.genre || ''} ${g.short || ''} ${g.ourTake || ''} ${(g.tags || []).join(' ')} ${g.creator || ''}`;
+  }
+
+  function gameMatchesCategory(g, category) {
+    const text = getGameSearchText(g);
+    switch (category) {
+      case 'Azione':
+        return g.genre === 'Action' || g.genre === 'Shooter' || g.genre === 'Racing' || /action|shooter|combat|fight|battle|race|driving/i.test(text);
+      case 'Cyberpunk':
+        return /cyberpunk|neon|synth|cyber|mech|robot|dystop|futur/i.test(text);
+      case 'Sci-Fi':
+        return /sci-fi|scifi|space|alien|galaxy|planet|robot|cyber|futur|laser|star|orbit|mars|moon|mech/i.test(text);
+      case 'Commedia':
+        return g.genre === 'Cozy' || g.genre === 'Puzzle' || /comedy|funny|humor|silly|party|meme|goofy|absurd|casual/i.test(text);
+      case 'Surreale':
+        return /surreal|weird|dream|abstract|trippy|psychedelic|bizarre|strange|odd/i.test(text);
+      case 'Drama':
+        return /story|narrative|drama|mystery|detective|noir|emotional/i.test(text);
+      case 'Horror':
+        return g.genre === 'Horror' || /horror|scary|zombie|dark|spooky|ghost|monster|survival|creepy/i.test(text);
+      case 'Fantasy':
+        return g.genre === 'Adventure' || g.genre === 'MMO' || /fantasy|magic|dragon|dungeon|rpg|knight|sword|medieval|quest|wizard/i.test(text);
+      case 'Animazione':
+        return g.genre === 'Sandbox' || g.genre === 'Cozy' || /pixel|anime|cartoon|2d|retro|arcade|platformer|voxel|lego/i.test(text);
+      default:
+        return true;
+    }
+  }
+
+  function getFilteredGamesForCatalog() {
+    if (activePlatform !== 'all') return [];
+    if (activeCategory === 'Film' || activeCategory === 'Serie TV') return [];
+
+    let list = [...games];
+    if (currentView === 'saved') {
+      list = list.filter(g => savedIds.has(g.id));
+    }
+    if (activeCategory !== 'Tutti') {
+      list = list.filter(g => gameMatchesCategory(g, activeCategory));
+    }
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      list = list.filter(g => getGameSearchText(g).toLowerCase().includes(q));
+    }
+
+    list.sort((a, b) => {
+      if (sortBy === 'title') return (a.name || '').localeCompare(b.name || '');
+      return (a.editorialRank || 9999) - (b.editorialRank || 9999);
+    });
+
+    return list;
+  }
+
+  function interleaveItems(filmList, gameList, maxTotal = Infinity) {
+    const result = [];
+    let fi = 0;
+    let gi = 0;
+    while ((fi < filmList.length || gi < gameList.length) && result.length < maxTotal) {
+      if (fi < filmList.length) {
+        result.push(filmList[fi++]);
+      }
+      if (gi < gameList.length && result.length < maxTotal) {
+        result.push({ ...gameList[gi++], _isGame: true });
+      }
+    }
+    return result;
+  }
+
   // ==================== CARDS & ROWS ====================
   function createFilmCard(film) {
     const isSaved = savedIds.has(film.id);
@@ -551,36 +621,56 @@
   function renderRows() {
     rowsContainer.innerHTML = '';
 
+    const sortedGames = [...games].sort((a, b) => (a.editorialRank || 9999) - (b.editorialRank || 9999));
+
     const sections = [
       {
         title: '🔥 Di tendenza questa settimana',
-        subtitle: 'I film e le serie AI più visti su tutte le piattaforme',
-        items: [...films].sort((a, b) => b.views - a.views).slice(0, 10)
+        subtitle: 'I film, le serie AI e i videogiochi più visti su tutte le piattaforme',
+        items: interleaveItems(
+          [...films].sort((a, b) => b.views - a.views).slice(0, 10),
+          sortedGames.slice(0, 10)
+        )
       },
       {
         title: '💥 Azione & Cyberpunk',
-        subtitle: 'Adrenalina, distopie urbane e futuri sintetici',
-        items: films.filter(f => f.category === 'Azione' || f.category === 'Cyberpunk' || /action|azione/i.test((f.tags || []).join(' ') + ' ' + f.description))
+        subtitle: 'Adrenalina, distopie urbane, futuri sintetici e giochi d’azione',
+        items: interleaveItems(
+          films.filter(f => f.category === 'Azione' || f.category === 'Cyberpunk' || /action|azione/i.test((f.tags || []).join(' ') + ' ' + f.description)),
+          sortedGames.filter(g => gameMatchesCategory(g, 'Azione') || gameMatchesCategory(g, 'Cyberpunk')).slice(0, 20)
+        )
       },
       {
         title: '🚀 Sci-Fi',
-        subtitle: 'Spazio, intelligenze artificiali e mondi futuri',
-        items: films.filter(f => f.category === 'Sci-Fi')
+        subtitle: 'Spazio, intelligenze artificiali, mondi futuri e giochi sci-fi',
+        items: interleaveItems(
+          films.filter(f => f.category === 'Sci-Fi'),
+          sortedGames.filter(g => gameMatchesCategory(g, 'Sci-Fi')).slice(0, 20)
+        )
       },
       {
         title: '😂 Commedia & Surreale',
-        subtitle: 'Satira, action-comedy e visioni oniriche',
-        items: films.filter(f => f.category === 'Commedia' || f.category === 'Surreale' || /comedy|commedia/i.test((f.tags || []).join(' ') + ' ' + f.description))
+        subtitle: 'Satira, action-comedy, visioni oniriche e giochi cozy/puzzle',
+        items: interleaveItems(
+          films.filter(f => f.category === 'Commedia' || f.category === 'Surreale' || /comedy|commedia/i.test((f.tags || []).join(' ') + ' ' + f.description)),
+          sortedGames.filter(g => gameMatchesCategory(g, 'Commedia') || gameMatchesCategory(g, 'Surreale')).slice(0, 20)
+        )
       },
       {
         title: '🎭 Drama & Horror',
-        subtitle: 'Storie intense, thriller psicologici e suspense',
-        items: films.filter(f => f.category === 'Drama' || f.category === 'Horror' || /drama|dramma|thriller/i.test((f.tags || []).join(' ') + ' ' + f.description))
+        subtitle: 'Storie intense, thriller psicologici, suspense e giochi horror',
+        items: interleaveItems(
+          films.filter(f => f.category === 'Drama' || f.category === 'Horror' || /drama|dramma|thriller/i.test((f.tags || []).join(' ') + ' ' + f.description)),
+          sortedGames.filter(g => gameMatchesCategory(g, 'Drama') || gameMatchesCategory(g, 'Horror')).slice(0, 20)
+        )
       },
       {
         title: '🐉 Fantasy & Animazione',
-        subtitle: 'Mondi fantastici, anime AI e avventure epiche',
-        items: films.filter(f => f.category === 'Fantasy' || f.category === 'Animazione')
+        subtitle: 'Mondi fantastici, anime AI, avventure epiche e giochi fantasy',
+        items: interleaveItems(
+          films.filter(f => f.category === 'Fantasy' || f.category === 'Animazione'),
+          sortedGames.filter(g => gameMatchesCategory(g, 'Fantasy') || gameMatchesCategory(g, 'Animazione')).slice(0, 20)
+        )
       },
       {
         title: '📺 Serie TV AI',
@@ -629,7 +719,7 @@
       `;
 
       const track = sectionEl.querySelector('.row-track');
-      sec.items.forEach(film => track.appendChild(createFilmCard(film)));
+      sec.items.forEach(item => track.appendChild(item._isGame ? createGameCard(item) : createFilmCard(item)));
 
       sectionEl.querySelector('.btn-show-all').addEventListener('click', () => {
         openShowAll(sec);
@@ -714,6 +804,36 @@
     return card;
   }
 
+  function createPrimeGameCard(game) {
+    const card = document.createElement('article');
+    card.className = 'prime-card';
+    card.innerHTML = `
+      <div class="prime-poster-wrap">
+        <img class="prime-poster" src="${game.cover}" alt="${game.name}" loading="lazy" />
+        <span class="prime-top-badge">GIOCO</span>
+        <span class="prime-plat-badge platform-pill plat-neongamewall">Neon Gamewall</span>
+        <div class="prime-play-overlay">
+          <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="card-play-btn" title="Gioca a ${game.name}" aria-label="Gioca a ${game.name}">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+          </a>
+        </div>
+      </div>
+      <div class="prime-meta">
+        <h3 class="prime-title">${game.name}</h3>
+        <div class="prime-info-row">
+          <span class="prime-age-pill">${game.genre}</span>
+          <span>${game.mobile === 'yes' ? 'Mobile & PC' : 'Browser'}</span>
+        </div>
+        <div class="prime-sub-row">${game.creator || 'Indie'}</div>
+      </div>
+    `;
+
+    const playLink = card.querySelector('.card-play-btn');
+    playLink.addEventListener('click', (e) => e.stopPropagation());
+    card.addEventListener('click', () => openGameDetailModal(game));
+    return card;
+  }
+
   function openShowAll(section) {
     activeShowAllSection = section;
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -735,14 +855,18 @@
 
     gamesContainer.hidden = true;
     filtersBar.hidden = false;
-    searchInput.placeholder = 'Cerca film, registi, modelli AI...';
+    searchInput.placeholder = 'Cerca film, giochi, registi, modelli AI...';
 
     const isFiltering = activeCategory !== 'Tutti' || activePlatform !== 'all' || searchQuery.trim() !== '';
     const filtered = getFilteredFilms();
+    const filteredGames = getFilteredGamesForCatalog();
 
     const filteredSeries = filtered.filter(f => f.type === 'Serie TV').length;
     const filteredMovies = filtered.length - filteredSeries;
-    resultsCounter.textContent = `${filtered.length} titoli (${filteredMovies} Film · ${filteredSeries} Serie TV)`;
+    const totalCount = filtered.length + filteredGames.length;
+    resultsCounter.textContent = filteredGames.length > 0
+      ? `${totalCount} titoli (${filteredMovies} Film · ${filteredSeries} Serie TV · ${filteredGames.length} Giochi)`
+      : `${filtered.length} titoli (${filteredMovies} Film · ${filteredSeries} Serie TV)`;
 
     if (activeShowAllSection && currentView === 'home' && !isFiltering) {
       heroSection.hidden = true;
@@ -753,7 +877,9 @@
       showAllTitle.textContent = activeShowAllSection.title;
       showAllSubtitle.textContent = `${activeShowAllSection.items.length} titoli · ${activeShowAllSection.subtitle}`;
       primeGrid.innerHTML = '';
-      activeShowAllSection.items.forEach(film => primeGrid.appendChild(createPrimeCard(film)));
+      activeShowAllSection.items.forEach(item => {
+        primeGrid.appendChild(item._isGame ? createPrimeGameCard(item) : createPrimeCard(item));
+      });
       return;
     }
 
@@ -778,7 +904,9 @@
         const parts = [];
         if (activeCategory !== 'Tutti') parts.push(activeCategory);
         if (activePlatform !== 'all') parts.push(activePlatform);
-        gridTitle.textContent = `Film AI · ${parts.join(' · ')}`;
+        gridTitle.textContent = filteredGames.length > 0
+          ? `Film & Giochi · ${parts.join(' · ')}`
+          : `Film AI · ${parts.join(' · ')}`;
       } else {
         gridTitle.textContent = 'Esplora tutto il catalogo';
       }
@@ -786,11 +914,15 @@
       resetFiltersBtn.hidden = !isFiltering;
       filmsGrid.innerHTML = '';
 
-      if (filtered.length === 0) {
+      const combinedItems = interleaveItems(filtered, filteredGames);
+
+      if (combinedItems.length === 0) {
         emptyState.hidden = false;
       } else {
         emptyState.hidden = true;
-        filtered.forEach(film => filmsGrid.appendChild(createFilmCard(film)));
+        combinedItems.forEach(item => {
+          filmsGrid.appendChild(item._isGame ? createGameCard(item) : createFilmCard(item));
+        });
       }
     }
   }
@@ -809,39 +941,47 @@
 
   // ==================== GAMES SECTION ====================
   function createGameCard(game) {
+    const isSaved = savedIds.has(game.id);
     const card = document.createElement('article');
-    card.className = 'film-card game-card';
-    const mobileBadge = game.mobile === 'yes' ? '<span class="game-mobile-badge" title="Giocabile su Mobile">📱</span>' : '';
-    const tagsHtml = (game.tags || []).slice(0, 3).map(t => `<span class="game-mini-tag">${t}</span>`).join('');
+    card.className = 'film-card';
     card.innerHTML = `
       <div class="card-thumb-wrap">
         <img class="card-thumb" src="${game.cover}" alt="${game.name}" loading="lazy" />
         <div class="card-top-badges">
-          <span class="platform-pill plat-neongamewall">${game.genre}</span>
-          ${mobileBadge}
+          <span class="platform-pill plat-neongamewall">Neon Gamewall</span>
+          <span class="card-duration">${game.mobile === 'yes' ? 'Mobile & PC' : 'Browser'}</span>
         </div>
         <div class="card-thumb-overlay">
           <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="card-play-btn" title="Gioca a ${game.name} su Neon Gamewall" aria-label="Gioca a ${game.name}">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
           </a>
         </div>
+        <button class="card-save-btn ${isSaved ? 'saved' : ''}" title="${isSaved ? 'Rimuovi dalla lista' : 'Salva nella lista'}" aria-label="Salva">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </button>
       </div>
       <div class="card-body">
         <div class="card-meta-line">
-          <span class="card-category">🎮 ${game.genre}</span>
-          <span>${game.creator || 'Indie'}</span>
+          <span class="card-category">Gioco · ${game.genre}</span>
+          <span>${game.editorialRank ? `#${game.editorialRank}` : 'Indie'} · ${game.mobile === 'yes' ? 'Mobile' : 'PC'}</span>
         </div>
         <h3 class="card-title">${game.name}</h3>
         <p class="card-desc">${game.short}</p>
-        <div class="card-footer game-card-footer">
-          <div class="game-tags-row">${tagsHtml}</div>
-          <span class="card-ai-tag game-play-pill">Gioca ↗</span>
+        <div class="card-footer">
+          <span class="card-views">${game.players || 'Browser Game'}</span>
+          <span class="card-ai-tag" title="${game.creator || 'Neon Gamewall'}">${game.creator || 'Neon Gamewall'}</span>
         </div>
       </div>
     `;
 
     const playLink = card.querySelector('.card-play-btn');
     playLink.addEventListener('click', (e) => e.stopPropagation());
+
+    const saveBtn = card.querySelector('.card-save-btn');
+    saveBtn.addEventListener('click', (e) => toggleSave(game.id, e));
+
     card.addEventListener('click', () => openGameDetailModal(game));
     return card;
   }
