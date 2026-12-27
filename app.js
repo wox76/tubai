@@ -179,6 +179,7 @@
           games = data;
           updateCatalogStats();
           renderGameGenreChips();
+          renderHero();
           if (currentView === 'games') {
             renderGamesView();
           } else {
@@ -355,41 +356,69 @@
   // ==================== HERO ====================
   function getFeaturedFilms() {
     const featured = films.filter(f => f.featured);
-    return featured.length ? featured : films.slice(0, 3);
+    const featuredFilms = featured.length ? featured : films.slice(0, 3);
+    const featuredGames = [...games]
+      .sort((a, b) => (a.editorialRank || 9999) - (b.editorialRank || 9999))
+      .slice(0, 3);
+    return interleaveItems(featuredFilms, featuredGames);
   }
 
   function renderHero() {
     const featuredList = getFeaturedFilms();
     if (heroIndex >= featuredList.length) heroIndex = 0;
-    const film = featuredList[heroIndex];
-    if (!film) return;
+    const item = featuredList[heroIndex];
+    if (!item) return;
 
-    heroBackdrop.style.backgroundImage = `url('${film.thumbnail}')`;
-    heroPlatform.textContent = film.platform;
-    heroPlatform.className = `platform-pill ${getPlatformClass(film.platform)}`;
-    heroCategory.textContent = film.category;
-    heroAiModel.textContent = `AI: ${film.aiModel}`;
-    heroTitle.textContent = film.title;
-    heroDescription.textContent = film.description;
+    if (item._isGame) {
+      heroBackdrop.style.backgroundImage = `url('${item.cover}')`;
+      heroPlatform.textContent = 'Neon Gamewall';
+      heroPlatform.className = 'platform-pill plat-neongamewall';
+      heroCategory.textContent = `Gioco · ${item.genre}`;
+      heroAiModel.textContent = item.mobile === 'yes' ? 'Mobile & PC' : 'Browser Game';
+      heroTitle.textContent = item.name;
+      heroDescription.textContent = item.short;
 
-    heroStats.innerHTML = `
-      <span>👁 ${formatViews(film.views)} visualizzazioni</span>
-      <span class="stat-dot"></span>
-      <span>★ ${film.rating}/10</span>
-      <span class="stat-dot"></span>
-      <span>⏱ ${film.duration}</span>
-      <span class="stat-dot"></span>
-      <span>${film.year}</span>
-      <span class="stat-dot"></span>
-      <span>di ${film.creator}</span>
-    `;
+      heroStats.innerHTML = `
+        <span>#${item.editorialRank || 1} in classifica</span>
+        <span class="stat-dot"></span>
+        <span>${item.players || 'Browser Game'}</span>
+        <span class="stat-dot"></span>
+        <span>${item.mobile === 'yes' ? 'Mobile & PC' : 'PC Browser'}</span>
+        <span class="stat-dot"></span>
+        <span>di ${item.creator || 'Indie'}</span>
+      `;
 
-    heroPlayBtn.href = film.url;
-    heroPlayLabel.textContent = `Guarda su ${film.platform}`;
-    heroInfoBtn.onclick = () => openDetailModal(film);
+      heroPlayBtn.href = item.url;
+      heroPlayLabel.textContent = 'Gioca su Neon Gamewall';
+      heroInfoBtn.onclick = () => openGameDetailModal(item);
+    } else {
+      heroBackdrop.style.backgroundImage = `url('${item.thumbnail}')`;
+      heroPlatform.textContent = item.platform;
+      heroPlatform.className = `platform-pill ${getPlatformClass(item.platform)}`;
+      heroCategory.textContent = item.category;
+      heroAiModel.textContent = `AI: ${item.aiModel}`;
+      heroTitle.textContent = item.title;
+      heroDescription.textContent = item.description;
 
-    heroSaveBtn.classList.toggle('saved', savedIds.has(film.id));
-    heroSaveBtn.onclick = (e) => toggleSave(film.id, e);
+      heroStats.innerHTML = `
+        <span>👁 ${formatViews(item.views)} visualizzazioni</span>
+        <span class="stat-dot"></span>
+        <span>★ ${item.rating}/10</span>
+        <span class="stat-dot"></span>
+        <span>⏱ ${item.duration}</span>
+        <span class="stat-dot"></span>
+        <span>${item.year}</span>
+        <span class="stat-dot"></span>
+        <span>di ${item.creator}</span>
+      `;
+
+      heroPlayBtn.href = item.url;
+      heroPlayLabel.textContent = `Guarda su ${item.platform}`;
+      heroInfoBtn.onclick = () => openDetailModal(item);
+    }
+
+    heroSaveBtn.classList.toggle('saved', savedIds.has(item.id));
+    heroSaveBtn.onclick = (e) => toggleSave(item.id, e);
 
     heroIndicators.innerHTML = featuredList
       .map((_, idx) => `<button class="hero-dot ${idx === heroIndex ? 'active' : ''}" data-idx="${idx}" aria-label="Slide ${idx + 1}"></button>`)
