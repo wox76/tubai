@@ -1102,7 +1102,7 @@
   }
 
   function openGameDetailModal(game) {
-    activeModalFilm = null;
+    activeModalFilm = game;
     modalHero.style.backgroundImage = `url('${game.cover}')`;
     modalPlatform.textContent = 'Neon Gamewall';
     modalPlatform.className = 'platform-pill plat-neongamewall';
@@ -1142,8 +1142,10 @@
 
     modalPlayBtn.href = game.url;
     modalPlayText.textContent = 'Gioca su Neon Gamewall';
-    modalSaveBtn.style.display = 'none';
+    modalSaveBtn.style.display = '';
+    updateModalSaveState(game.id);
 
+    modalSaveBtn.onclick = (e) => toggleSave(game.id, e);
     modalCopyBtn.onclick = () => {
       navigator.clipboard?.writeText(game.url).then(() => {
         modalCopyLabel.textContent = 'Copiato!';
