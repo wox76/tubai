@@ -181,8 +181,8 @@
           renderGameGenreChips();
           if (currentView === 'games') {
             renderGamesView();
-          } else if (currentView === 'home' && !activeShowAllSection) {
-            renderRows();
+          } else {
+            renderContent();
           }
         }
       }
