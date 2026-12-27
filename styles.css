@@ -167,6 +167,28 @@ button, input, select, textarea {
   background: rgba(6, 6, 9, 0.15);
 }
 
+.catalog-stats-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.catalog-stats-pill strong {
+  color: var(--accent-lime);
+  font-weight: 700;
+}
+
+.catalog-stats-pill .stat-sep {
+  color: var(--text-muted);
+}
+
 .nav-right {
   display: flex;
   align-items: center;
@@ -1612,6 +1634,12 @@ button, input, select, textarea {
 }
 
 /* ==================== RESPONSIVE ==================== */
+@media (max-width: 1120px) {
+  .catalog-stats-pill {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
   .nav-links {
     display: none;
@@ -1650,4 +1678,160 @@ button, input, select, textarea {
   .modal-body {
     padding: 18px;
   }
+}
+
+/* ==================== GAMES SECTION (NEON GAMEWALL) ==================== */
+.nav-link-games {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.games-count-pill {
+  background: rgba(200, 255, 0, 0.16);
+  color: var(--accent-lime, #c8ff00);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.games-container {
+  padding-top: 92px;
+  padding-bottom: 48px;
+}
+
+.games-hero-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(200, 255, 0, 0.12) 0%, rgba(155, 92, 255, 0.14) 55%, rgba(14, 15, 22, 0.95) 100%);
+  border: 1px solid rgba(200, 255, 0, 0.25);
+}
+
+.games-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-lime, #c8ff00);
+  margin-bottom: 6px;
+}
+
+.games-hero-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.games-hero-subtitle {
+  color: var(--text-secondary, #a1a1b5);
+  font-size: 0.96rem;
+  max-width: 640px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.btn-neongamewall {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--accent-lime, #c8ff00);
+  color: #060609;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-neongamewall:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200, 255, 0, 0.3);
+}
+
+.games-filters-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+}
+
+.games-subfilters-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.games-quick-toggles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chip-count {
+  opacity: 0.65;
+  font-size: 0.72rem;
+  margin-left: 4px;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.plat-neongamewall {
+  background: rgba(200, 255, 0, 0.18);
+  color: #c8ff00;
+  border: 1px solid rgba(200, 255, 0, 0.4);
+}
+
+.game-mobile-badge {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+
+.game-card-footer {
+  gap: 8px;
+}
+
+.game-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  overflow: hidden;
+  max-height: 22px;
+}
+
+.game-mini-tag {
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary, #a1a1b5);
+  white-space: nowrap;
+}
+
+.game-play-pill {
+  color: var(--accent-lime, #c8ff00);
+  font-weight: 700;
+  flex-shrink: 0;
 }

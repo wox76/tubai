@@ -9,13 +9,17 @@
 
   // State
   let films = [...INITIAL_FILMS];
+  let games = [];
   let ghToken = localStorage.getItem(STORAGE_GH_TOKEN) || '';
   let currentUser = loadStoredUser();
   let ghUser = currentUser && currentUser.provider === 'github' ? { login: currentUser.id, avatar_url: currentUser.avatar } : null;
   let savedIds = loadSavedIds();
-  let currentView = 'home'; // 'home' | 'explore' | 'saved'
+  let currentView = 'home'; // 'home' | 'explore' | 'games' | 'saved'
   let activeCategory = 'Tutti';
   let activePlatform = 'all';
+  let activeGameGenre = 'Tutti';
+  let gameSortBy = 'rank';
+  let gameMobileOnly = false;
   let searchQuery = '';
   let sortBy = 'views';
   let heroIndex = 0;
@@ -27,9 +31,25 @@
   const navbar = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-link');
   const savedCountEl = document.getElementById('savedCount');
+  const navGamesCountEl = document.getElementById('navGamesCount');
+  const catalogStatsEl = document.getElementById('catalogStats');
+  const totalFilmsCountEl = document.getElementById('totalFilmsCount');
+  const totalSeriesCountEl = document.getElementById('totalSeriesCount');
+  const totalGamesCountEl = document.getElementById('totalGamesCount');
   const searchInput = document.getElementById('searchInput');
   const searchClear = document.getElementById('searchClear');
   const logoBtn = document.getElementById('logoBtn');
+
+  const filtersBar = document.getElementById('filtersBar');
+  const gamesContainer = document.getElementById('gamesContainer');
+  const gameGenreChipsEl = document.getElementById('gameGenreChips');
+  const gameSortSelect = document.getElementById('gameSortSelect');
+  const gameMobileOnlyBtn = document.getElementById('gameMobileOnlyBtn');
+  const resetGameFiltersBtn = document.getElementById('resetGameFiltersBtn');
+  const gamesResultsCounter = document.getElementById('gamesResultsCounter');
+  const gamesGrid = document.getElementById('gamesGrid');
+  const gamesEmptyState = document.getElementById('gamesEmptyState');
+  const gamesEmptyResetBtn = document.getElementById('gamesEmptyResetBtn');
 
   const heroSection = document.getElementById('heroSection');
   const heroBackdrop = document.getElementById('heroBackdrop');
@@ -147,6 +167,27 @@
       }
     } catch {
       // Fallback to INITIAL_FILMS when opened locally via file://
+    }
+  }
+
+  async function fetchGamesCatalog() {
+    try {
+      const res = await fetch(`games.json?t=${Date.now()}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          games = data;
+          updateCatalogStats();
+          renderGameGenreChips();
+          if (currentView === 'games') {
+            renderGamesView();
+          } else if (currentView === 'home' && !activeShowAllSection) {
+            renderRows();
+          }
+        }
+      }
+    } catch {
+      // Fallback silenzioso
     }
   }
 
@@ -602,6 +643,44 @@
 
       rowsContainer.appendChild(sectionEl);
     });
+
+    // Featured Games Row from Neon Gamewall
+    if (games.length > 0) {
+      const featuredGames = games.slice(0, 12);
+      const gamesSectionEl = document.createElement('section');
+      gamesSectionEl.className = 'row-section';
+      gamesSectionEl.innerHTML = `
+        <div class="row-header">
+          <div>
+            <h2 class="row-title">🎮 Games · Neon Gamewall <span class="row-subtitle">${games.length} giochi browser gratuiti AI-made e classici</span></h2>
+          </div>
+          <div class="row-controls">
+            <button class="btn-show-all" type="button">Show all (${games.length})</button>
+            <button class="row-arrow prev" aria-label="Scorri a sinistra">‹</button>
+            <button class="row-arrow next" aria-label="Scorri a destra">›</button>
+          </div>
+        </div>
+        <div class="row-track"></div>
+      `;
+      const track = gamesSectionEl.querySelector('.row-track');
+      featuredGames.forEach(g => track.appendChild(createGameCard(g)));
+
+      gamesSectionEl.querySelector('.btn-show-all').addEventListener('click', () => {
+        currentView = 'games';
+        activeShowAllSection = null;
+        navLinks.forEach(b => b.classList.toggle('active', b.dataset.view === 'games'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderContent();
+      });
+      gamesSectionEl.querySelector('.prev').addEventListener('click', () => {
+        track.scrollBy({ left: -680, behavior: 'smooth' });
+      });
+      gamesSectionEl.querySelector('.next').addEventListener('click', () => {
+        track.scrollBy({ left: 680, behavior: 'smooth' });
+      });
+
+      rowsContainer.appendChild(gamesSectionEl);
+    }
   }
 
   function createPrimeCard(film) {
@@ -642,10 +721,28 @@
   }
 
   function renderContent() {
+    if (currentView === 'games') {
+      heroSection.hidden = true;
+      filtersBar.hidden = true;
+      rowsContainer.hidden = true;
+      gridContainer.hidden = true;
+      showAllContainer.hidden = true;
+      gamesContainer.hidden = false;
+      searchInput.placeholder = 'Cerca giochi, generi, creatori, tag...';
+      renderGamesView();
+      return;
+    }
+
+    gamesContainer.hidden = true;
+    filtersBar.hidden = false;
+    searchInput.placeholder = 'Cerca film, registi, modelli AI...';
+
     const isFiltering = activeCategory !== 'Tutti' || activePlatform !== 'all' || searchQuery.trim() !== '';
     const filtered = getFilteredFilms();
 
-    resultsCounter.textContent = `${filtered.length} film disponibili`;
+    const filteredSeries = filtered.filter(f => f.type === 'Serie TV').length;
+    const filteredMovies = filtered.length - filteredSeries;
+    resultsCounter.textContent = `${filtered.length} titoli (${filteredMovies} Film · ${filteredSeries} Serie TV)`;
 
     if (activeShowAllSection && currentView === 'home' && !isFiltering) {
       heroSection.hidden = true;
@@ -698,7 +795,201 @@
     }
   }
 
+  function updateCatalogStats() {
+    const totalSeries = films.filter(f => f.type === 'Serie TV').length;
+    const totalMovies = films.length - totalSeries;
+    if (totalFilmsCountEl) totalFilmsCountEl.textContent = totalMovies;
+    if (totalSeriesCountEl) totalSeriesCountEl.textContent = totalSeries;
+    if (totalGamesCountEl) totalGamesCountEl.textContent = games.length;
+    if (navGamesCountEl) navGamesCountEl.textContent = games.length;
+    if (catalogStatsEl) {
+      catalogStatsEl.title = `${films.length} titoli video (${totalMovies} Film, ${totalSeries} Serie TV) · ${games.length} Games`;
+    }
+  }
+
+  // ==================== GAMES SECTION ====================
+  function createGameCard(game) {
+    const card = document.createElement('article');
+    card.className = 'film-card game-card';
+    const mobileBadge = game.mobile === 'yes' ? '<span class="game-mobile-badge" title="Giocabile su Mobile">📱</span>' : '';
+    const tagsHtml = (game.tags || []).slice(0, 3).map(t => `<span class="game-mini-tag">${t}</span>`).join('');
+    card.innerHTML = `
+      <div class="card-thumb-wrap">
+        <img class="card-thumb" src="${game.cover}" alt="${game.name}" loading="lazy" />
+        <div class="card-top-badges">
+          <span class="platform-pill plat-neongamewall">${game.genre}</span>
+          ${mobileBadge}
+        </div>
+        <div class="card-thumb-overlay">
+          <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="card-play-btn" title="Gioca a ${game.name} su Neon Gamewall" aria-label="Gioca a ${game.name}">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+          </a>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta-line">
+          <span class="card-category">🎮 ${game.genre}</span>
+          <span>${game.creator || 'Indie'}</span>
+        </div>
+        <h3 class="card-title">${game.name}</h3>
+        <p class="card-desc">${game.short}</p>
+        <div class="card-footer game-card-footer">
+          <div class="game-tags-row">${tagsHtml}</div>
+          <span class="card-ai-tag game-play-pill">Gioca ↗</span>
+        </div>
+      </div>
+    `;
+
+    const playLink = card.querySelector('.card-play-btn');
+    playLink.addEventListener('click', (e) => e.stopPropagation());
+    card.addEventListener('click', () => openGameDetailModal(game));
+    return card;
+  }
+
+  function renderGameGenreChips() {
+    if (!gameGenreChipsEl) return;
+    const genreCounts = {};
+    games.forEach(g => {
+      const gen = g.genre || 'Other';
+      genreCounts[gen] = (genreCounts[gen] || 0) + 1;
+    });
+    const sortedGenres = Object.keys(genreCounts).sort((a, b) => genreCounts[b] - genreCounts[a]);
+    const allGenres = ['Tutti', ...sortedGenres];
+
+    gameGenreChipsEl.innerHTML = allGenres.map(gen => {
+      const count = gen === 'Tutti' ? games.length : genreCounts[gen];
+      return `
+        <button class="chip ${activeGameGenre === gen ? 'active' : ''}" data-genre="${gen}">
+          ${gen} <span class="chip-count">${count}</span>
+        </button>
+      `;
+    }).join('');
+
+    gameGenreChipsEl.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeGameGenre = btn.dataset.genre;
+        renderGameGenreChips();
+        renderGamesView();
+      });
+    });
+  }
+
+  function getFilteredGames() {
+    let list = [...games];
+
+    if (activeGameGenre !== 'Tutti') {
+      list = list.filter(g => g.genre === activeGameGenre);
+    }
+
+    if (gameMobileOnly) {
+      list = list.filter(g => g.mobile === 'yes');
+    }
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      list = list.filter(g =>
+        g.name.toLowerCase().includes(q) ||
+        g.short.toLowerCase().includes(q) ||
+        (g.ourTake && g.ourTake.toLowerCase().includes(q)) ||
+        (g.creator && g.creator.toLowerCase().includes(q)) ||
+        (g.genre && g.genre.toLowerCase().includes(q)) ||
+        (g.tags || []).some(t => t.toLowerCase().includes(q))
+      );
+    }
+
+    list.sort((a, b) => {
+      if (gameSortBy === 'title') return a.name.localeCompare(b.name);
+      if (gameSortBy === 'genre') return a.genre.localeCompare(b.genre) || a.editorialRank - b.editorialRank;
+      return a.editorialRank - b.editorialRank;
+    });
+
+    return list;
+  }
+
+  function renderGamesView() {
+    if (!gamesGrid) return;
+    const filtered = getFilteredGames();
+    const isFiltering = activeGameGenre !== 'Tutti' || gameMobileOnly || searchQuery.trim() !== '';
+
+    if (gamesResultsCounter) {
+      gamesResultsCounter.textContent = `${filtered.length} di ${games.length} giochi`;
+    }
+    if (resetGameFiltersBtn) {
+      resetGameFiltersBtn.hidden = !isFiltering;
+    }
+    if (gameMobileOnlyBtn) {
+      gameMobileOnlyBtn.classList.toggle('active', gameMobileOnly);
+    }
+
+    gamesGrid.innerHTML = '';
+    if (filtered.length === 0) {
+      gamesEmptyState.hidden = false;
+    } else {
+      gamesEmptyState.hidden = true;
+      const frag = document.createDocumentFragment();
+      filtered.forEach(g => frag.appendChild(createGameCard(g)));
+      gamesGrid.appendChild(frag);
+    }
+  }
+
+  function openGameDetailModal(game) {
+    activeModalFilm = null;
+    modalHero.style.backgroundImage = `url('${game.cover}')`;
+    modalPlatform.textContent = 'Neon Gamewall';
+    modalPlatform.className = 'platform-pill plat-neongamewall';
+    modalCategory.textContent = game.genre;
+    modalCenterPlay.href = game.url;
+
+    modalTitle.textContent = game.name;
+    modalCreator.textContent = game.creator ? `Creato da ${game.creator}` : 'Browser Game';
+    modalRating.textContent = game.check ? game.check : `Rank #${game.editorialRank}`;
+
+    const mobileLabel = game.mobile === 'yes' ? 'Sì (Mobile Ready)' : game.mobile === 'limited' ? 'Limitato' : 'Desktop';
+    const accountLabel = game.account === 'optional' ? 'Opzionale' : game.account === 'required' ? 'Richiesto' : 'Nessuno';
+
+    modalMetaGrid.innerHTML = `
+      <div class="meta-box">
+        <div class="meta-box-label">Genere</div>
+        <div class="meta-box-value">${game.genre}</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-box-label">Giocatori</div>
+        <div class="meta-box-value">${game.players || 'Single player'}</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-box-label">Mobile</div>
+        <div class="meta-box-value">${mobileLabel}</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-box-label">Account</div>
+        <div class="meta-box-value">${accountLabel}</div>
+      </div>
+    `;
+
+    modalDescription.innerHTML = game.ourTake
+      ? `${game.short}<br><br><strong style="color:#c8ff00;">Neon Gamewall Take:</strong> ${game.ourTake}`
+      : game.short;
+    modalTags.innerHTML = (game.tags || []).map(t => `<span class="tag-pill">#${t}</span>`).join('');
+
+    modalPlayBtn.href = game.url;
+    modalPlayText.textContent = 'Gioca su Neon Gamewall';
+    modalSaveBtn.style.display = 'none';
+
+    modalCopyBtn.onclick = () => {
+      navigator.clipboard?.writeText(game.url).then(() => {
+        modalCopyLabel.textContent = 'Copiato!';
+        showToast('Link del gioco copiato negli appunti');
+        setTimeout(() => (modalCopyLabel.textContent = 'Copia Link'), 1800);
+      });
+    };
+
+    detailModal.classList.add('open');
+    detailModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
   function renderAll() {
+    updateCatalogStats();
     renderHero();
     renderFilterChips();
     renderContent();
@@ -741,6 +1032,7 @@
 
     modalPlayBtn.href = film.url;
     modalPlayText.textContent = `Guarda su ${film.platform}`;
+    modalSaveBtn.style.display = '';
     updateModalSaveState(film.id);
 
     modalSaveBtn.onclick = (e) => toggleSave(film.id, e);
@@ -993,6 +1285,33 @@
     renderContent();
   });
 
+  if (gameSortSelect) {
+    gameSortSelect.addEventListener('change', () => {
+      gameSortBy = gameSortSelect.value;
+      renderGamesView();
+    });
+  }
+
+  if (gameMobileOnlyBtn) {
+    gameMobileOnlyBtn.addEventListener('click', () => {
+      gameMobileOnly = !gameMobileOnly;
+      renderGamesView();
+    });
+  }
+
+  function resetGameFilters() {
+    activeGameGenre = 'Tutti';
+    gameMobileOnly = false;
+    searchQuery = '';
+    searchInput.value = '';
+    searchClear.hidden = true;
+    renderGameGenreChips();
+    renderGamesView();
+  }
+
+  if (resetGameFiltersBtn) resetGameFiltersBtn.addEventListener('click', resetGameFilters);
+  if (gamesEmptyResetBtn) gamesEmptyResetBtn.addEventListener('click', resetGameFilters);
+
   function resetAllFilters() {
     activeCategory = 'Tutti';
     activePlatform = 'all';
@@ -1042,6 +1361,7 @@
   renderAll();
   restartHeroTimer();
   fetchRemoteCatalog();
+  fetchGamesCatalog();
 
   if (ghToken) {
     verifyGitHubToken(ghToken)

@@ -21,8 +21,16 @@
       <nav class="nav-links" aria-label="Navigazione principale">
         <button class="nav-link active" data-view="home">Home</button>
         <button class="nav-link" data-view="explore">Esplora</button>
+        <button class="nav-link nav-link-games" data-view="games">🎮 Games <span class="games-count-pill" id="navGamesCount">0</span></button>
         <button class="nav-link" data-view="saved">La mia lista <span class="saved-count" id="savedCount">0</span></button>
       </nav>
+      <div class="catalog-stats-pill" id="catalogStats" title="Totale titoli nel catalogo">
+        <span class="stat-item"><strong id="totalFilmsCount">0</strong> Film</span>
+        <span class="stat-sep">·</span>
+        <span class="stat-item"><strong id="totalSeriesCount">0</strong> Serie TV</span>
+        <span class="stat-sep">·</span>
+        <span class="stat-item"><strong id="totalGamesCount">0</strong> Games</span>
+      </div>
     </div>
 
     <div class="nav-right">
@@ -155,6 +163,59 @@
         </div>
       </div>
       <div class="prime-grid" id="primeGrid"></div>
+    </div>
+
+    <!-- GAMES Section (Neon Gamewall) -->
+    <div id="gamesContainer" class="games-container" hidden>
+      <div class="games-hero-banner">
+        <div class="games-hero-text">
+          <div class="games-kicker">NEON GAMEWALL · BROWSER GAMES</div>
+          <h1 class="games-hero-title">🎮 GAMES</h1>
+          <p class="games-hero-subtitle">Giochi browser gratuiti AI-made e grandi classici senza download, selezionati direttamente da Neon Gamewall.</p>
+        </div>
+        <div class="games-hero-actions">
+          <a href="https://neongamewall.com/#games" target="_blank" rel="noopener noreferrer" class="btn-neongamewall">
+            <span>Apri Neon Gamewall</span>
+            <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="games-filters-bar">
+        <div class="filters-row">
+          <div class="filter-group">
+            <span class="filter-label">Genere</span>
+            <div class="chips-scroll" id="gameGenreChips"></div>
+          </div>
+          <div class="filter-group sort-group">
+            <label for="gameSortSelect" class="filter-label">Ordina per</label>
+            <select id="gameSortSelect" class="sort-select">
+              <option value="rank">Consigliati</option>
+              <option value="title">Titolo (A-Z)</option>
+              <option value="genre">Genere</option>
+            </select>
+          </div>
+        </div>
+        <div class="filters-row games-subfilters-row">
+          <div class="games-quick-toggles">
+            <button type="button" class="chip" id="gameMobileOnlyBtn">📱 Solo Mobile</button>
+            <button type="button" class="btn-reset-filters" id="resetGameFiltersBtn" hidden>Ripristina filtri</button>
+          </div>
+          <div class="results-counter" id="gamesResultsCounter"></div>
+        </div>
+      </div>
+
+      <div class="games-grid" id="gamesGrid"></div>
+      <div class="empty-state" id="gamesEmptyState" hidden>
+        <div class="empty-icon">🎮</div>
+        <h3>Nessun gioco trovato</h3>
+        <p>Prova a cambiare genere o termine di ricerca.</p>
+        <button class="btn-primary-sm" id="gamesEmptyResetBtn">Mostra tutti i giochi</button>
+      </div>
     </div>
   </main>
 
@@ -386,6 +447,7 @@
         <a href="https://vimeo.com/channels/staffpicks" target="_blank" rel="noopener noreferrer">Vimeo</a>
         <a href="https://openai.com/sora" target="_blank" rel="noopener noreferrer">Sora</a>
         <a href="https://klingai.com/" target="_blank" rel="noopener noreferrer">Kling AI</a>
+        <a href="https://neongamewall.com/#games" target="_blank" rel="noopener noreferrer">Neon Gamewall</a>
       </div>
     </div>
   </footer>
