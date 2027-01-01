@@ -371,7 +371,7 @@
 
     if (item._isGame) {
       heroBackdrop.style.backgroundImage = `url('${item.cover}')`;
-      heroPlatform.textContent = 'Neon Gamewall';
+      heroPlatform.textContent = item.source || 'Neon Gamewall';
       heroPlatform.className = 'platform-pill plat-neongamewall';
       heroCategory.textContent = `Gioco · ${item.genre}`;
       heroAiModel.textContent = item.mobile === 'yes' ? 'Mobile & PC' : 'Browser Game';
@@ -840,7 +840,7 @@
       <div class="prime-poster-wrap">
         <img class="prime-poster" src="${game.cover}" alt="${game.name}" loading="lazy" />
         <span class="prime-top-badge">GIOCO</span>
-        <span class="prime-plat-badge platform-pill plat-neongamewall">Neon Gamewall</span>
+        <span class="prime-plat-badge platform-pill plat-neongamewall">${game.source || 'Neon Gamewall'}</span>
         <div class="prime-play-overlay">
           <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="card-play-btn" title="Gioca a ${game.name}" aria-label="Gioca a ${game.name}">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
@@ -977,11 +977,11 @@
       <div class="card-thumb-wrap">
         <img class="card-thumb" src="${game.cover}" alt="${game.name}" loading="lazy" />
         <div class="card-top-badges">
-          <span class="platform-pill plat-neongamewall">Neon Gamewall</span>
+          <span class="platform-pill plat-neongamewall">${game.source || 'Neon Gamewall'}</span>
           <span class="card-duration">${game.mobile === 'yes' ? 'Mobile & PC' : 'Browser'}</span>
         </div>
         <div class="card-thumb-overlay">
-          <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="card-play-btn" title="Gioca a ${game.name} su Neon Gamewall" aria-label="Gioca a ${game.name}">
+          <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="card-play-btn" title="Gioca a ${game.name} su ${game.source || 'Neon Gamewall'}" aria-label="Gioca a ${game.name}">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
           </a>
         </div>
@@ -1104,7 +1104,7 @@
   function openGameDetailModal(game) {
     activeModalFilm = game;
     modalHero.style.backgroundImage = `url('${game.cover}')`;
-    modalPlatform.textContent = 'Neon Gamewall';
+    modalPlatform.textContent = game.source || 'Neon Gamewall';
     modalPlatform.className = 'platform-pill plat-neongamewall';
     modalCategory.textContent = game.genre;
     modalCenterPlay.href = game.url;
